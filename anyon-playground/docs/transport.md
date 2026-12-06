@@ -309,7 +309,7 @@ An anyonic extension must specify the contributing paths and tunneling processes
 
 This calculation is independent of the pair-state algebra. It uses only one-particle scattering and bosonic or fermionic symmetrization. I compare the coincidence probability with a reference made from distinguishable particles, keeping their input packets and the apparatus fixed.
 
-The [transport derivation of incoming flux and mean current](https://n-y-l.github.io/quantum-transport-notes/docs/notes.html#counting) relates channels to reservoirs. The two-particle calculation below additionally requires the interference between scattering alternatives.
+The [transport derivation of incoming flux and mean current](https://n-y-l.github.io/notes/quantum-transport-notes/docs/notes.html#counting) relates channels to reservoirs. The two-particle calculation below additionally requires the interference between scattering alternatives.
 
 <span id="point-splitter"></span>
 
@@ -332,7 +332,7 @@ At a balanced splitter, these are zero and one. The result assumes matching inte
 
 A source supplies incoming particles; a drain is a large output reservoir that collects them. An extended collider can keep a packet circulating before letting it out. In the model of [Samal, Vishveshwara, Gefen and Väyrynen](https://arxiv.org/abs/2412.19674), two channels couple through a loop around an **antidot**, a depleted region supporting a closed edge path. An **edge channel** is a low-energy mode propagating along the boundary of a Hall fluid. A particle may complete different numbers of loops before reaching a drain. These delayed alternatives interfere even when only one source is active. This is single-particle self-interference; no partner is required.
 
-A smaller example of this one-particle interference is the [side-orbital calculation](https://n-y-l.github.io/quantum-transport-notes/docs/notes.html#side-orbital): a coherent excursion into a second orbital can cancel transmission completely. Although the device differs, it demonstrates why a one-source reference must retain interference inside the apparatus.
+A smaller example of this one-particle interference is the [side-orbital calculation](https://n-y-l.github.io/notes/quantum-transport-notes/docs/notes.html#side-orbital): a coherent excursion into a second orbital can cancel transmission completely. Although the device differs, it demonstrates why a one-source reference must retain interference inside the apparatus.
 
 <span id="collider-packets"></span>
 

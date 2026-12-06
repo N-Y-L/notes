@@ -1,36 +1,31 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Notes on anyons, quasiparticles, exchange statistics and quantum transport, with derivations and interactive calculations.">
-  <title>Anyons and quantum transport</title>
-  <link rel="stylesheet" href="styles/reading.css?v=becdfa0b1fc1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which notes?</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; font: 1.2rem/1.5 Georgia, serif; background: #faf9f5; color: #22251f; }
+    main { max-width: 26rem; margin: clamp(3rem, 15vh, 10rem) auto; padding: 0 1.5rem; }
+    h1 { margin: 0 0 1.6rem; font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 500; line-height: 1.1; }
+    ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid #aaa; }
+    li { border-bottom: 1px solid #aaa; }
+    a { display: block; padding: .85rem .15rem; color: inherit; text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+    @media (prefers-color-scheme: dark) { body { background: #1a1d19; color: #f1f1e9; } }
+  </style>
 </head>
 <body>
-  <nav aria-label="Main navigation"><a href="docs/notes.html">Introduction</a> · <a href="docs/transport.html">Transport</a> · <a href="docs/conversation.html">Selected papers</a> · <a href="docs/directions.html">Further directions</a> · <a href="docs/references.html">References</a> · <a href="https://github.com/N-Y-L/anyon-playground">Repository</a></nav>
   <main>
-    <h1>Anyons and quantum transport</h1>
-    <p>Neil Yuanting Li</p>
-    <p>These notes develop the physics of anyons from quasiparticles and exchange statistics to their preparation, motion and detection. The assumed background is graduate mathematics, basic graduate quantum mechanics and very basic condensed-matter physics. Definitions are introduced as needed; longer derivations can be expanded.</p>
-    <h2>Start reading</h2>
-    <p><a href="docs/notes.html">An introduction to anyons</a> explains why two dimensions permit different exchange rules, how collective excitations realize them, and how a change of quantum state becomes measurable. It develops microscopic examples, fractional and non-Abelian statistics, and the physical questions behind their study.</p>
-    <p><a href="docs/transport.html">Preparation, motion and detection</a> continues with localized pairs, motion through a saddle potential and extended colliders. These detailed calculations lead to comparisons of <a href="docs/catalog.html">preparation and measurement</a>.</p>
-    <h2>Further reading</h2>
-    <ul>
-      <li><a href="docs/conversation.html">Selected papers</a>: five studies of statistics, pair correlations and measurement, including two by Vishveshwara and collaborators.</li>
-      <li><a href="docs/directions.html">Further directions</a>: readout, protection and preparation, and the effect of geometry.</li>
-      <li><a href="docs/references.html">References</a> for the derivations and calculations.</li>
-    </ul>
-    <h2>Independent calculations</h2>
-    <ul>
-      <li><a href="experiments.html#exchange">Exchange paths</a> and <a href="experiments.html#interference">interference</a></li>
-      <li><a href="berry.html">Berry phase</a> and <a href="experiments.html#correlations">localized-pair correlations</a></li>
-      <li><a href="experiments.html#toric">Toric-code strings</a> and <a href="experiments.html#memory">topological memory</a></li>
-      <li><a href="abelian.html">Abelian theories</a>, <a href="experiments.html#fusion">fusion paths</a>, <a href="fusion-basis.html">fusion bases</a> and <a href="experiments.html#braids">Ising braids</a></li>
-    </ul>
-    <p>Each calculation specifies its model and assumptions. The companion <a href="https://n-y-l.github.io/quantum-transport-notes/">quantum-transport notes</a> cover currents and single-particle interference.</p>
-    <p>For offline reading, download and extract the repository ZIP, then open <code>index.html</code>. The text, equations and controls work locally. See the <a href="README.md">README</a> for setup and source files.</p>
+    <h1 id="question">Which notes?</h1>
+    <nav aria-labelledby="question">
+      <ul>
+        <li><a href="anyon-playground/index.html">Anyons</a></li>
+        <li><a href="quantum-transport-notes/index.html">Quantum transport</a></li>
+        <li><a href="emergence-notes/index.html">Emergence</a></li>
+      </ul>
+    </nav>
   </main>
-  <footer>Copyright (c) 2026 Neil Yuanting Li · <a href="LICENSE">MIT license</a></footer>
 </body>
 </html>

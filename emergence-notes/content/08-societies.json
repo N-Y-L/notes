@@ -1,0 +1,207 @@
+{
+  "number": 8,
+  "slug": "societies",
+  "title": "Expectations, rules, and collective outcomes",
+  "intro": "Social interactions change when people learn what others are doing or revise the rules they follow. A convention, price, or institution can therefore influence the decisions that sustain it. We need to explain both the resulting pattern and the expectations, incentives, and constraints through which it acts.\n\nThe examples begin with coordination through shared meanings and expectations, then turn to exchange, residential patterns, and the movement of traffic. They also examine how groups combine information and govern shared resources. These systems differ in an essential respect: traffic permits a relatively direct physical description, whereas social institutions depend on interpretation, authority, and historical circumstances.\n\nA mathematical model can establish that a mechanism produces a collective outcome. Explaining an observed society requires evidence that the mechanism actually operates there. The same distinction separates an arrangement's persistence from its value: a stable rule can distribute benefits unequally or survive without the consent of everyone subject to it.",
+  "entries": [
+    {
+      "id": "language-conventions",
+      "title": "Language conventions",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "feedback",
+        "networks",
+        "learning"
+      ],
+      "body": "A name becomes useful when other people interpret it similarly. A linguistic convention is a shared association between a form, such as a spoken word, and a use or meaning. Its formation depends on repeated interactions: successful usage changes what speakers expect to be understood next time.\n\nA naming game isolates this feedback. Participants meet in pairs, propose names for the same pictured person, and receive a reward when their choices match. Reusing a successful name improves its prospects in later encounters. In Centola and Baronchelli's experiment, the pattern of contacts affected whether the population developed one shared convention or retained competing local conventions. Participants could coordinate across a population without seeing its overall distribution of names.\n\nWe can distinguish reinforcement from random copying with a simpler model. Let $p$ be the fraction using one of two names. If each person copies a uniformly chosen partner without bias, $p$ has no systematic drift, although fluctuations can eventually produce consensus in a finite, well-mixed population. A preference for the locally common name instead amplifies an existing imbalance. Similar final agreement can therefore result from different dynamics; the response to a small imbalance helps distinguish them.\n\nNatural languages also involve rules for combining words, meanings negotiated in context, social differences among speakers, and transmission between generations. The naming experiment explains one ingredient: a shared mapping becomes stable because participants adapt their usage to one another. Deliberate standardization and unequal influence can contribute to that process in other settings.",
+      "sources": [
+        {
+          "title": "Centola and Baronchelli (2015), The spontaneous emergence of conventions: An experimental study of cultural evolution",
+          "url": "https://arxiv.org/abs/1502.06910",
+          "note": "Human naming-game experiment showing that contact structure changes the formation of local and population-wide conventions."
+        }
+      ]
+    },
+    {
+      "id": "social-norms",
+      "title": "Social norms and expectations",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "feedback",
+        "information"
+      ],
+      "body": "People washing their dishes in a shared kitchen may prefer cleanliness, expect criticism, or believe that everyone should contribute. The visible behavior alone does not distinguish these motives. A social norm involves expectations about others' behavior and approval that influence one's own conduct.\n\nEmpirical expectations are beliefs about what others actually do; normative expectations are beliefs about what others think one ought to do. Bicchieri and Xiao separated these experimentally using a dictator game, in which one participant divides a resource with another who cannot veto the allocation. Beliefs about other allocators' behavior helped predict choices, including when behavioral and approval information conflicted. This provides a way to test whether compliance responds to perceived practice or perceived obligation.\n\nEnforcement introduces another mechanism. Suppose a violation yields benefit $b$, detection occurs with probability $q$, and detection incurs penalty $F$, with $b$ and $F$ measured in the same payoff units. Avoiding the violation is advantageous when $qF>b$. If monitoring depends on participation, compliance and monitoring may reinforce each other: people uphold a rule they expect others to uphold, while widespread violations can undermine that expectation. Reputational penalties operate through future interactions and require a longer-term version of this calculation.\n\nWe can distinguish these mechanisms by changing information about behavior, information about approval, and actual enforcement separately. Visible compliance need not imply private endorsement. The collective pattern is sustained partly by expectations that participants form about one another, alongside commitments and material constraints that need their own explanation.",
+      "sources": [
+        {
+          "title": "Bicchieri and Xiao (2009), Do the right thing: But only if others do so",
+          "url": "https://doi.org/10.1002/bdm.621",
+          "note": "Allocation experiments separating information about others' behavior from information about their approval."
+        }
+      ]
+    },
+    {
+      "id": "market-prices",
+      "title": "Price formation in an auction",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "feedback",
+        "information",
+        "constraints"
+      ],
+      "body": "Buyers and sellers know different needs, costs, and alternatives. A market price can coordinate some of these dispersed decisions because it changes which trades each participant finds worthwhile. The resulting price depends on both their valuations and the rules through which they exchange offers.\n\nSuppose each buyer has a maximum willingness to pay and each seller a minimum acceptable price. Demand $D(p)$ is the quantity buyers would purchase at price $p$; supply $S(p)$ is the quantity sellers would offer. A competitive equilibrium satisfies $D(p)=S(p)$ when such an equality is available. This is a condition for compatible trading plans. It does not specify how bargaining reaches that price. With discrete goods, an interval of prices may support the same allocation.\n\nIn a double auction, buyers submit bids and sellers submit asking prices, and accepted offers become trades. Vernon Smith's laboratory experiments showed that repeated trading under these rules could approach competitive predictions with few participants and limited information. Each trader could adjust offers using local experience, while the sequence of transactions supplied information to others.\n\nPrices and quantities respond together when costs or valuations change. Measuring both, along with who trades, tests more than convergence of price alone. The result also depends on borrowing constraints, participants' ability to influence prices, and costs imposed outside the exchange. Because willingness to pay depends on purchasing power, even a price that coordinates trades successfully does not directly measure social need.",
+      "sources": [
+        {
+          "title": "Smith (1962), An Experimental Study of Competitive Market Behavior",
+          "url": "https://doi.org/10.1086/258609",
+          "note": "Laboratory double auctions comparing transaction prices and allocations with competitive-equilibrium predictions."
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "title": "Money and shared acceptance",
+      "status": "Model result",
+      "mechanisms": [
+        "feedback",
+        "networks",
+        "information"
+      ],
+      "body": "A baker who needs shoes may find that the shoemaker wants repairs rather than bread. Direct barter requires each party to want what the other offers. A medium of exchange relaxes this matching requirement: we accept it because we expect to use it in a later transaction.\n\nSearch models of money describe people who meet only some potential trading partners and choose which exchanges to accept. In Kiyotaki and Wright's model, an object can circulate because accepting it is worthwhile when future partners are expected to accept it too. An equilibrium is a set of mutually consistent strategies and beliefs: given others' behavior, no participant can improve their payoff by changing strategy alone.\n\nThe mechanism becomes clear by comparing two routes from bread to shoes. Barter requires a shoe owner who wants bread. An accepted token permits separate exchanges with different people, first for the token and then for shoes. The token improves access to future trades even if it has no consumption value. If expected acceptance falls, taking it becomes less attractive, which can further reduce acceptance. The same dependence on others supports both coordination and fragility.\n\nMoney also serves as a unit of account, in which prices and obligations are stated, and a store of value, which carries purchasing power into the future. These functions need not coincide perfectly. Credit, taxation, public authority, and payment infrastructure help sustain actual monetary systems. The search model isolates the value of shared acceptance; it does not establish a historical sequence in which every monetary system arose from barter.",
+      "sources": [
+        {
+          "title": "Kiyotaki and Wright (1993), A Search-Theoretic Approach to Monetary Economics",
+          "url": "https://homepage.ntu.edu.tw/~yitingli/file/macro%20and%20money/Kiyotaki%2C%20N.%20and%20R.%20Wright%20%281993%29.pdf",
+          "note": "Search model in which shared acceptance supports monetary exchange despite the difficulty of matching wants."
+        }
+      ]
+    },
+    {
+      "id": "segregation",
+      "title": "Residential segregation from local relocation rules",
+      "status": "Model result",
+      "mechanisms": [
+        "feedback",
+        "networks",
+        "constraints"
+      ],
+      "body": "A separated residential map need not be the arrangement every resident prefers. Schelling's model demonstrates how local relocation choices can produce a collective pattern that no participant directly chooses.\n\nConsider two categories of agents occupying sites on a grid with some vacancies. Each agent accepts a neighborhood when the fraction of occupied neighboring sites belonging to its own category reaches a specified threshold. Dissatisfied agents move according to a relocation rule. Each move changes the neighborhoods at both its origin and destination, potentially inducing further moves. For some thresholds and starting configurations, clusters develop even though agents would accept substantial mixing.\n\nThe result depends on how neighborhoods are defined, which destinations are available, and the order of moves. Individual thresholds alone do not determine it. We can measure segregation by comparing the fraction of same-category neighbors with that in randomized arrangements of the same population. This comparison accounts for the fact that a majority category will have many same-category neighbors even under random mixing. Recording satisfaction and mobility separately also reveals configurations that stop changing because agents cannot make an allowed move.\n\nActual housing patterns depend on discrimination, wealth, lending, public policy, and unequal access to housing as well as preferences. The model does not estimate their contributions. It establishes a logical point with broader relevance: actions that change other people's local circumstances can amplify a preference, and the resulting aggregate pattern does not uniquely identify either that preference or the constraints under which people acted.",
+      "sources": [
+        {
+          "title": "Schelling (1971), Dynamic models of segregation",
+          "url": "https://doi.org/10.1080/0022250X.1971.9989794",
+          "note": "Relocation models demonstrating that locally acceptable neighborhood mixtures can generate substantial aggregate segregation."
+        }
+      ]
+    },
+    {
+      "id": "traffic-jams",
+      "title": "Traffic jams as traveling density patterns",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "feedback",
+        "conservation",
+        "instability"
+      ],
+      "body": "A traffic jam can persist while cars continuously enter and leave it. The collective object is a region of dense, slow traffic. Its motion differs from the motion of the vehicles composing it, so a jam can travel backward along a road while every car moves forward.\n\nIn a simple car-following model, a driver's desired speed depends on the gap to the next car, and the actual speed approaches it over a response time. Under sufficiently sensitive or delayed responses, a small deceleration causes a larger deceleration behind it. Sugiyama and colleagues observed a jam develop on a circular track without a fixed obstruction. This establishes that interactions among drivers can generate a jam internally, alongside the familiar jams caused by bottlenecks.\n\nVehicle conservation makes the distinction between car speed and pattern speed precise. Let $\\rho(x,t)$ denote cars per unit length and $Q=\\rho v$ the flow, with $v$ the local average speed. Away from entrances and exits,\n\n$$\\partial_t\\rho+\\partial_xQ=0.$$\n\nA sharp boundary between uniform traffic states moves at\n\n$$c=\\frac{Q_2-Q_1}{\\rho_2-\\rho_1}.$$\n\nThe ratio can be negative even when both vehicle velocities are positive. Conservation determines this boundary speed once the two states are known; the response rules explain how those states develop.\n\nLane changes, different driving responses, and road geometry affect whether disturbances grow. Measurements of gaps and accelerations therefore complement the coarse density and flow fields: they connect the traveling pattern to the interactions that sustain it.",
+      "sources": [
+        {
+          "title": "Sugiyama et al. (2008), Traffic jams without bottlenecks—experimental evidence for the physical mechanism of the formation of a jam",
+          "url": "https://doi.org/10.1088/1367-2630/10/3/033001",
+          "note": "Circular-track experiment in which a traffic jam forms without a fixed bottleneck."
+        }
+      ]
+    },
+    {
+      "id": "collective-intelligence",
+      "title": "Collective judgment and correlated errors",
+      "status": "Open interpretation",
+      "mechanisms": [
+        "information",
+        "networks",
+        "learning"
+      ],
+      "body": "Averaging imperfect estimates can improve accuracy when their errors partly cancel. Write each estimate as $x_i=\\theta+\\epsilon_i$, with target $\\theta$ and unbiased independent errors of variance $\\sigma^2$. The average of $N$ estimates has variance $\\sigma^2/N$.\n\nShared errors limit this gain. If every pair has correlation $\\rho$, then\n\n$$\\operatorname{Var}(\\bar x)=\\frac{\\sigma^2}{N}[1+(N-1)\\rho].$$\n\nFor fixed positive $\\rho$, the variance approaches $\\rho\\sigma^2$ as the group grows. A common bias also survives averaging. Copying a confident speaker can therefore increase agreement without improving accuracy. Discussion can nevertheless help when it introduces missing evidence or identifies mistakes; its effect depends on the information exchanged and how influence is distributed.\n\n“Collective intelligence” also refers more broadly to a group's performance across tasks. Woolley and colleagues found a statistical factor summarizing correlated scores across several tasks in small groups. A factor identifies a pattern of covariation, without by itself identifying its cause. Bates and Gupta subsequently found a stronger role for members' individual cognitive abilities and challenged some proposed predictors of group performance. The organization of information and the abilities of participants both remain relevant explanatory variables.\n\nA useful comparison follows the same people working individually, exchanging evidence under a specified procedure, and producing a joint answer. Accuracy, participation, and dependence among errors reveal whether interaction contributes information or mainly makes judgments converge. The capacity belongs to that arrangement of people and procedures, and can vary with the task.",
+      "sources": [
+        {
+          "title": "Woolley et al. (2010), Evidence for a collective intelligence factor in the performance of human groups",
+          "url": "https://doi.org/10.1126/science.1193147",
+          "note": "Small-group experiments reporting a common statistical factor across task performance."
+        },
+        {
+          "title": "Bates and Gupta (2017), Smart groups of smart people: Evidence for IQ as the origin of collective intelligence in the performance of human groups",
+          "url": "https://doi.org/10.1016/j.intell.2016.11.004",
+          "note": "Group experiments finding a larger contribution from members' cognitive abilities and challenging some earlier predictors."
+        }
+      ]
+    },
+    {
+      "id": "commons-governance",
+      "title": "Governing a shared resource",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "feedback",
+        "constraints",
+        "adaptation"
+      ],
+      "body": "An irrigation channel serves several farms, but water taken by one is unavailable to others. Maintaining the channel also requires contributions whose benefits are shared. A common-pool resource is one whose use reduces what remains for others and from which excluding potential users is difficult or costly. These features create incentives for overuse without determining how the users will respond.\n\nA simple stock balance is\n\n$$R_{t+1}=R_t+g(R_t)-\\sum_i h_i,$$\n\nwhere $R_t$ is the resource stock, $g(R_t)$ its replenishment during one interval, and $h_i$ user $i$'s withdrawal. Sustained use requires a stock trajectory compatible with replenishment. A user may nevertheless gain from taking more immediately if others bear much of the later depletion cost.\n\nGovernance consists of processes for making, enforcing, and revising rules. Elinor Ostrom's research documented how communities sometimes manage common-pool resources through defined access rights, monitoring, sanctions, and dispute resolution. These arrangements change the consequences of withdrawal. Graduated sanctions, for example, can distinguish occasional mistakes from repeated violations; participation in rule revision can help management respond to local conditions.\n\nThe relevant collective outcome includes both the resource trajectory and the practices sustaining agreed limits. Local organization may work together with markets and public authorities. Its effectiveness depends on the resource's replenishment dynamics, who can monitor use, who pays for enforcement, and whose interests enter the decisions. A successful arrangement in one setting is evidence for a feasible mechanism, rather than a rule that can be transferred unchanged to another.",
+      "sources": [
+        {
+          "title": "Ostrom (2010), Beyond Markets and States: Polycentric Governance of Complex Economic Systems",
+          "url": "https://doi.org/10.1257/aer.100.3.641",
+          "note": "Synthesis of field studies, models, and experiments on how users govern shared resources through varied institutional arrangements."
+        }
+      ]
+    },
+    {
+      "id": "institutions",
+      "title": "Institutions and their persistence",
+      "status": "Open interpretation",
+      "mechanisms": [
+        "constraints",
+        "feedback",
+        "information"
+      ],
+      "body": "A workplace's rules may precede its current members and survive their departure. An institution, in the sense used here, consists of formal or informal rules and enforcement practices that shape interaction. An organization is a group acting within such arrangements. Records, authority, and learned expectations can carry institutional rules across changes in membership.\n\nRepeated exchange illustrates one supporting mechanism. Suppose breaking an agreement yields an extra gain $g$ now, but detectable defection triggers exclusion from future exchanges. Let cooperation provide $v$ more per period than exclusion, and let $0<\\delta<1$ discount future benefits. The discounted loss from exclusion is $\\delta v/(1-\\delta)$, so cooperation can be supported when\n\n$$g\\leq\\frac{\\delta v}{1-\\delta}.$$\n\nThis condition requires credible exclusion and detectable violations. Repetition supplies an incentive only if participants can actually impose the future consequence.\n\nInstitutions can make those conditions more reliable by recording obligations, resolving disputes, and assigning responsibility for enforcement. North's account emphasizes how formal rules and informal constraints structure economic and political choices over time. Participants sustain these constraints through their conduct, while also contesting and revising them.\n\nPersistence can reflect effective coordination, but also unequal power or difficulty coordinating a change. The repeated-exchange model explains one incentive and leaves these other mechanisms to be investigated. Historical and comparative evidence is needed to determine which participants benefit, how rules are transmitted, and what permits reform. The durable collective constraint resides in connected practices that continue beyond any particular participant.",
+      "sources": [
+        {
+          "title": "North (1991), Institutions",
+          "url": "https://www.aeaweb.org/articles?id=10.1257/jep.5.1.97",
+          "note": "Account of formal and informal rules, enforcement, and their persistence over historical time."
+        },
+        {
+          "title": "Ostrom (2010), Beyond Markets and States: Polycentric Governance of Complex Economic Systems",
+          "url": "https://doi.org/10.1257/aer.100.3.641",
+          "note": "Comparative evidence concerning access rules, monitoring, enforcement, and institutional change in resource governance."
+        }
+      ]
+    },
+    {
+      "id": "polarization",
+      "title": "Polarization and the effects of contact",
+      "status": "Open interpretation",
+      "mechanisms": [
+        "feedback",
+        "networks",
+        "information"
+      ],
+      "body": "Political polarization can refer to separation of policy positions, sorting into internally similar groups, or growing hostility toward another group. These are different quantities. Changes in communication can affect them differently, so an experiment must specify which outcome it measures.\n\nA bounded-confidence model assigns each agent a numerical opinion and allows averaging only with agents whose opinions lie within a tolerance. Repetition can produce agreement within clusters while leaving distant clusters apart. The separation follows from the assumed refusal to average across sufficiently large differences. To apply the model, we need evidence that the opinion coordinate and response rule describe the people being studied.\n\nTwo field experiments illustrate the importance of the intervention itself. Bail and colleagues offered US Twitter users exposure to messages from opposing political elites. Treated Republicans became more conservative; the corresponding Democratic change was not statistically significant. Nyhan and colleagues instead reduced Facebook users' exposure to like-minded sources during the 2020 US election. They found no measurable change in several specified attitude measures, including hostility toward the opposing party and ideological extremity. These interventions altered different kinds of contact in different populations.\n\nNeither network separation nor similarity among connected people establishes the direction of causation. People may choose contacts with similar views, change their views through contact, or do both. Controlled changes in exposure help separate these processes. Their interpretation still depends on who speaks, how recipients judge credibility, what other information they receive, and the duration over which effects are measured.",
+      "sources": [
+        {
+          "title": "Hegselmann and Krause (2002), Opinion dynamics and bounded confidence: models, analysis and simulation",
+          "url": "https://www.jasss.org/5/3/2.html",
+          "note": "Analysis of opinion clusters generated by bounded-confidence averaging rules."
+        },
+        {
+          "title": "Bail et al. (2018), Exposure to opposing views on social media can increase political polarization",
+          "url": "https://doi.org/10.1073/pnas.1804840115",
+          "note": "Twitter field experiment reporting an asymmetric response to exposure to opposing political messages."
+        },
+        {
+          "title": "Nyhan et al. (2023), Like-minded sources on Facebook are prevalent but not polarizing",
+          "url": "https://www.nature.com/articles/s41586-023-06297-w",
+          "note": "Facebook field experiment finding no measurable change in specified political attitudes after reducing like-minded-source exposure during the 2020 US election."
+        }
+      ]
+    }
+  ]
+}

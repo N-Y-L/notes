@@ -1,0 +1,194 @@
+{
+  "number": 4,
+  "slug": "patterns",
+  "title": "Rhythms, patterns, and failure",
+  "intro": "A fluid heated from below can change from conducting heat without moving to transporting it through circulating rolls. The molecular interactions remain the same; a collective state loses stability. Identifying a reference state and calculating which disturbances grow provides one route to understanding pattern formation.\n\nOther organized behavior requires different tools. Coupling can synchronize existing oscillators, chemical reactions can generate a stable rhythm, and dispersion can balance nonlinear wave steepening to preserve a pulse. Turbulence is described through transfer between scales, while avalanches and fracture follow the propagation of local instabilities. Jamming makes the contact geometry itself central to rigidity. Throughout these examples, the useful quantities are measurable features of the dynamics: growth rates, frequencies, wavelengths, energy fluxes, and mechanical response. Similar-looking patterns can arise from different mechanisms, so the explanation must connect those observables to the interactions that produce them.",
+  "entries": [
+    {
+      "id": "synchronization",
+      "title": "Synchronization of coupled oscillators",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "collective-modes",
+        "feedback"
+      ],
+      "body": "Oscillators with different natural frequencies can acquire a common frequency through coupling. Each oscillator repeatedly traverses a cycle, and its phase records progress around that cycle. Frequency locking permits a fixed phase offset; it does not require identical instantaneous states.\n\nIn the Kuramoto model, $N$ oscillators have phases $\\theta_i$, natural angular frequencies $\\omega_i$, and coupling strength $K$:\n\n$$\\dot\\theta_i=\\omega_i+\\frac{K}{N}\\sum_{j=1}^{N}\\sin(\\theta_j-\\theta_i).$$\n\nDefine the collective phase $\\psi$ and alignment magnitude $r$ by $re^{i\\psi}=N^{-1}\\sum_j e^{i\\theta_j}$. The coupling term becomes $Kr\\sin(\\psi-\\theta_i)$: relative to the collective phase, it speeds a lagging oscillator and slows one that is ahead. If the group rotates at frequency $\\Omega$, a locked oscillator satisfies $\\omega_i-\\Omega=Kr\\sin(\\theta_i-\\psi)$. Locking is possible only when its frequency mismatch is at most $Kr$.\n\nThis relation explains the feedback behind collective onset. Alignment increases $r$, strengthening the effective coupling and allowing more oscillators to lock. For suitable frequency distributions and sufficiently strong coupling, a synchronized subset persists in the large-population limit. The threshold and its character depend on that distribution and the coupling structure.\n\nA phase-only description assumes that amplitude disturbances relax quickly compared with changes in timing. Strong coupling, delays, noise, or sparse connections can invalidate this reduction. Experimentally, stable phase differences and a response to altered coupling provide stronger evidence for mutual synchronization than a shared frequency alone. A common external driver can entrain otherwise uncoupled oscillators, so its influence must be separated from interactions among the units.",
+      "sources": [
+        {
+          "title": "Strogatz (2000), From Kuramoto to Crawford: exploring the onset of synchronization in populations of coupled oscillators",
+          "url": "https://doi.org/10.1016/S0167-2789(00)00094-4",
+          "note": "Onset of synchronization in globally coupled phase oscillators."
+        },
+        {
+          "title": "Kuramoto (1984), Cooperative dynamics of oscillator community: A study based on lattice of rings",
+          "url": "https://doi.org/10.1143/PTPS.79.223",
+          "note": "Phase reduction of coupled limit-cycle oscillators and collective dynamical order."
+        }
+      ]
+    },
+    {
+      "id": "chemical-oscillations",
+      "title": "Chemical oscillations and delayed inhibition",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "feedback",
+        "instability"
+      ],
+      "body": "A reacting mixture can repeatedly change color while its fuel is steadily consumed. The concentrations that oscillate are intermediates: substances produced by one reaction step and removed by another. A catalyst can cycle between forms differing by electron transfer; their different colors make the oscillation visible while the catalyst is regenerated overall.\n\nThe Belousov–Zhabotinsky reaction couples rapid amplification to slower recovery. In the Oregonator, Field and Noyes reduced its chemical mechanism to a few intermediates. Autocatalysis allows one intermediate to accelerate its own production. A competing process restores an inhibitor that suppresses this growth. After the activated intermediate is depleted and inhibition relaxes, the cycle can begin again.\n\nFor an activating concentration $x$ and a slower inhibitory concentration $y$, write $\\dot x=f(x,y)$ and $\\dot y=g(x,y)$, where $f$ and $g$ are net production rates. Positive feedback initially raises $x$; delayed inhibition turns the increase around. Nonlinear reaction rates can make the resulting trajectory approach an attracting limit cycle, a closed orbit to which nearby states return. The cycle's stability explains why concentrations can recover their rhythm after a small perturbation. Feedback signs alone do not ensure that such an orbit exists; its existence and period must follow from the rate equations.\n\nMaintaining the cycle consumes free energy. A sealed batch can oscillate transiently while its reactants are depleted, often with a changing period. A flow reactor can replenish reagents and remove products to sustain an approximately stationary rhythm. The oscillating intermediate concentrations therefore coexist with a directed chemical conversion. Measuring that conversion, the feedback reactions, and the recovery time connects the visible rhythm to its mechanism.",
+      "sources": [
+        {
+          "title": "Field and Noyes (1974), Oscillations in chemical systems. IV. Limit cycle behavior in a model of a real chemical reaction",
+          "url": "https://doi.org/10.1063/1.1681288",
+          "note": "Oregonator reaction mechanism and attracting concentration cycles."
+        }
+      ]
+    },
+    {
+      "id": "turing-patterns",
+      "title": "Turing patterns from diffusion-driven instability",
+      "status": "Model result",
+      "mechanisms": [
+        "instability",
+        "feedback"
+      ],
+      "body": "Diffusion smooths each concentration field, yet can destabilize a mixture of reacting substances. The key is that unequal transport rates change the feedback between the fields. A uniform state stabilized by local reactions may then become unstable to spatial disturbances.\n\nFor concentrations $u$ and $v$, let $f$ and $g$ be net local reaction rates, and $D_u,D_v>0$ their diffusivities:\n\n$$\\partial_tu=f(u,v)+D_u\\nabla^2u,\\qquad \\partial_tv=g(u,v)+D_v\\nabla^2v.$$\n\nAt a uniform steady state, the reaction Jacobian $J$ is the matrix of first derivatives of $f$ and $g$. Assume its eigenvalues have negative real parts, so a spatially uniform disturbance decays. A Fourier disturbance with wave number $q$ instead evolves under $J-q^2\\operatorname{diag}(D_u,D_v)$. If the diffusivities were equal, diffusion would simply shift both eigenvalues left and improve stability. Unequal diffusivities can instead make one eigenvalue positive over a band of nonzero $q$.\n\nTuring's construction thus converts a local stability problem into a wavelength-dependent one. Local activation and more rapidly spreading inhibition provide an intuitive realization. The fastest-growing wave number sets an initial spacing; nonlinear reactions then determine whether growth saturates into spots, stripes, or another state. Boundaries restrict the allowed wavelengths, so chemistry alone does not select the final pattern.\n\nThe calculation establishes a possible mechanism for spatial organization. Applying it to a tissue requires identifying the relevant interacting substances, their transport, and the instability of the uniform state. Cell migration, mechanical stresses, or pre-existing signals can generate similar appearances. The decisive evidence is how the pattern responds when those reaction and transport processes are changed.",
+      "sources": [
+        {
+          "title": "Turing (1952), The chemical basis of morphogenesis",
+          "url": "https://doi.org/10.1098/rstb.1952.0012",
+          "note": "Reaction–diffusion instability of a homogeneous state and wavelength selection."
+        }
+      ]
+    },
+    {
+      "id": "convection",
+      "title": "Convection and the instability of a heated layer",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "instability",
+        "conservation"
+      ],
+      "body": "In a fluid heated from below, an upward-displaced parcel can remain warmer and less dense than its surroundings. Buoyancy then strengthens the displacement. Viscosity damps the motion and thermal diffusion erases the temperature difference; convection begins when buoyant feedback overcomes them.\n\nFor layer depth $H$, imposed temperature difference $\\Delta T$, expansion coefficient $\\alpha$, gravitational acceleration $g$, kinematic viscosity $\\nu$, and thermal diffusivity $\\kappa$, the dimensionless Rayleigh number is\n\n$$\\mathrm{Ra}=\\frac{g\\alpha\\Delta T H^3}{\\nu\\kappa}.$$\n\nIncreasing depth strongly favors instability through the factor $H^3$. In the Boussinesq approximation, density variations are retained in buoyancy but neglected elsewhere, allowing an incompressible velocity description. Linearizing the coupled temperature and velocity equations about the motionless conducting state gives growth rates for disturbances. Their first crossing through zero sets a critical Rayleigh number that depends on the mechanical and thermal boundary conditions.\n\nNear onset, an unstable mode can saturate into rolls: warm fluid rises, cooler fluid descends, and circulation carries additional heat. Its amplitude and spacing describe a coordinated flow of many molecules. The layer depth supplies a natural length for the rolls, while the boundary conditions and geometry select among the allowed modes. Heat flux and the response to a changed temperature difference test the predicted onset and subsequent growth.\n\nThe imposed temperature difference maintains this organization. Several flow patterns can coexist or compete, with imperfections and preparation selecting the observed one. Stronger forcing can destabilize a steady pattern into time dependence and turbulence. A stability calculation explains the onset, while the nonlinear fluid dynamics determines what follows it.",
+      "sources": [
+        {
+          "title": "Cross and Hohenberg (1993), Pattern formation outside of equilibrium",
+          "url": "https://doi.org/10.1103/RevModPhys.65.851",
+          "note": "Driven pattern formation and amplitude descriptions near convection onset."
+        },
+        {
+          "title": "Rayleigh (1916), On convection currents in a horizontal layer of fluid, when the higher temperature is on the under side",
+          "url": "https://doi.org/10.1080/14786441608635602",
+          "note": "Linear stability of a heated fluid layer under specified boundary conditions."
+        }
+      ]
+    },
+    {
+      "id": "deterministic-chaos",
+      "title": "Deterministic chaos and finite prediction horizons",
+      "status": "Model result",
+      "mechanisms": [
+        "instability",
+        "feedback"
+      ],
+      "body": "A deterministic equation can specify a unique trajectory while nearby trajectories rapidly separate. Finite uncertainty in the initial state then limits how far ahead the motion can be predicted, even without random forcing.\n\nLorenz illustrated this with a truncated convection model. Its variables $x,y,z$ are rescaled amplitudes of circulation and temperature patterns, and $\\sigma,r,b$ are dimensionless parameters:\n\n$$\\dot x=\\sigma(y-x),\\qquad \\dot y=rx-y-xz,\\qquad \\dot z=xy-bz.$$\n\nIn chaotic regimes, trajectories remain bounded without approaching a repeating cycle. An initially small separation $\\delta(0)$ can grow as $\\delta(t)\\sim\\delta(0)e^{\\lambda t}$ while it remains small. A positive largest Lyapunov exponent $\\lambda$ measures the average rate of exponential separation. Stretching amplifies differences, while the nonlinear dynamics repeatedly returns trajectories to a bounded region.\n\nFor acceptable forecast error $\\Delta$, this growth gives an approximate horizon $t_{\\rm pred}\\simeq\\lambda^{-1}\\ln[\\Delta/\\delta(0)]$. Improving initial precision by a fixed factor adds a fixed amount of useful forecast time. It does not proportionally extend the horizon. Eventually the error reaches the scale of the explored region and exponential growth saturates.\n\nLong-term distributions and correlations can remain predictable after a particular trajectory becomes uncertain. Those statistical properties are associated with an attractor, the set approached by trajectories from a range of initial conditions. Irregular data alone do not establish chaos: stochastic forcing and measurement noise can also generate irregularity. Evidence requires dynamical sensitivity assessed with finite-record and numerical errors under control. The distinction is between predicting a specific evolving state and predicting the statistical behavior of the same deterministic system.",
+      "sources": [
+        {
+          "title": "Lorenz (1963), Deterministic nonperiodic flow",
+          "url": "https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2",
+          "note": "Bounded nonperiodic motion and sensitivity to initial conditions in a convection truncation."
+        }
+      ]
+    },
+    {
+      "id": "solitons",
+      "title": "Solitons and the balance of nonlinearity with dispersion",
+      "status": "Model result",
+      "mechanisms": [
+        "collective-modes",
+        "conservation"
+      ],
+      "body": "A localized wave packet usually spreads because its Fourier components propagate differently. In some nonlinear media, amplitude-dependent propagation counteracts that dispersion and produces a persistent pulse. The moving object is a field profile, not a fixed set of material particles.\n\nFor a rescaled amplitude $u(x,t)$, the dimensionless Korteweg–de Vries equation is\n\n$$\\partial_tu+6u\\partial_xu+\\partial_x^3u=0.$$\n\nThe nonlinear term makes larger amplitudes propagate faster and tends to steepen a wave. The third derivative produces dispersion. Their balance admits a pulse of speed $c>0$ and initial center $x_0$:\n\n$$u(x,t)=\\frac c2\\operatorname{sech}^2\\left[\\frac{\\sqrt c}{2}(x-ct-x_0)\\right].$$\n\nIts height is $c/2$ and its width scales as $c^{-1/2}$. These properties are linked by the equation; arbitrary heights, widths, and speeds cannot be combined into a persistent solution.\n\nA solitary wave is a localized traveling profile. The stronger soliton property includes collisions: solutions containing several pulses show that they recover their shapes and speeds afterward, with shifted positions. The collision changes where a pulse is found but preserves the relation between its shape and speed. Zabusky and Kruskal's numerical study identified this persistence and showed why the pulses could be treated as effective objects.\n\nPhysical water channels, optical fibers, and plasmas add losses, forcing, higher-order dispersion, and other modes. A long-lived pulse may closely approximate a soliton over a useful distance while gradually radiating or changing shape. Comparing pulses before and after a collision, including any emitted waves and position shifts, tests the stronger claim more directly than observing one isolated pulse travel.",
+      "sources": [
+        {
+          "title": "Zabusky and Kruskal (1965), Interaction of “Solitons” in a Collisionless Plasma and the Recurrence of Initial States",
+          "url": "https://doi.org/10.1103/PhysRevLett.15.240",
+          "note": "Persistent Korteweg–de Vries pulses and their collision behavior."
+        }
+      ]
+    },
+    {
+      "id": "turbulence",
+      "title": "Turbulence and transfer between scales",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "collective-modes",
+        "conservation"
+      ],
+      "body": "Stirring a fluid at a large scale can produce motion across a wide range of smaller scales. Individual eddies continually change, but the average transfer of kinetic energy can be reproducible. Turbulence is therefore often described through correlations and fluxes between scales rather than a single flow trajectory.\n\nIn three-dimensional incompressible turbulence, nonlinear advection transfers energy toward small scales where viscosity dissipates it. At sufficiently large Reynolds number, the ratio of inertial to viscous effects, an inertial range can separate forcing from dissipation. Neither directly dominates the energy balance within that range.\n\nLet $\\varepsilon$ be the mean energy transfer rate per unit mass and $\\delta u_\\ell$ a typical velocity difference across separation $\\ell$. Kolmogorov's similarity argument assumes sufficiently homogeneous and locally isotropic statistics and uses only $\\varepsilon$ and $\\ell$ to estimate\n\n$$\\delta u_\\ell\\sim(\\varepsilon\\ell)^{1/3}.$$\n\nThe corresponding energy spectrum scales as $E(k)\\sim\\varepsilon^{2/3}k^{-5/3}$, where $k$ is wave number and $\\int E(k)\\,dk$ is kinetic energy per unit mass. The mean flux through the inertial range is approximately independent of scale.\n\nThis cascade is a statistical balance: individual transfers fluctuate and can run in either direction. Intermittency describes the uneven concentration of strong velocity gradients and dissipation in space and time. It modifies some scaling predictions and the tails of probability distributions beyond the simplest similarity picture.\n\nTwo-dimensional, rotating, stratified, or wall-bounded flows have additional constraints that change energy transfer. A short spectral interval near $k^{-5/3}$ is consequently insufficient to establish the full cascade picture. Flux measurements, scale separation, and tests of anisotropy connect the observed spectrum to the mechanism assumed in the estimate.",
+      "sources": [
+        {
+          "title": "Kolmogorov (1941), The local structure of turbulence in incompressible viscous fluid for very large Reynolds numbers",
+          "url": "https://rainbow.ldeo.columbia.edu/~alexeyk/Papers/Kolmogorov1941.pdf",
+          "note": "Similarity hypotheses for high-Reynolds-number locally isotropic turbulence."
+        }
+      ]
+    },
+    {
+      "id": "avalanches",
+      "title": "Avalanches and the propagation of local instability",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "instability",
+        "disorder",
+        "feedback"
+      ],
+      "body": "Slow loading can produce sudden bursts because one local rearrangement changes the forces on neighboring regions. A slip or spin reversal may push another region past its threshold, which triggers further changes. An avalanche is a connected sequence of such events, distinguishable from the next sequence when loading is slow compared with its duration.\n\nIn a simple branching approximation, each rearrangement triggers a mean number of successors. If this number is below one, events usually die out quickly. Near one, many generations can occur and large bursts become possible. Real materials add spatial correlations, force balance, and interactions that may stabilize some neighbors while destabilizing others. These details determine whether the branching picture is useful and which event statistics follow.\n\nDriven magnetic reversal gives a concrete example. The zero-temperature random-field Ising model assigns different local biases to spins; slowly changing the external field initiates avalanches of spin flips. Sethna and colleagues showed a disorder-controlled critical point separating regimes with and without a macroscopic magnetization jump. Slow driving separates the events, but disorder must also be appropriately tuned to reach this critical behavior.\n\nEvent sizes, durations, and shapes can be measured as field, disorder, and sample size change. Finite-size scaling, the systematic dependence of distributions on system dimensions, tests a collective description more strongly than a power-law fit over a short interval. At higher driving rates, independent events can overlap and appear to be a single large burst. Other models contain feedback that maintains proximity to an instability, but this is an additional mechanism, not a consequence of slow loading alone. Identifying how a rearrangement transmits force and how the sequence stops is essential to comparing different crackling systems.",
+      "sources": [
+        {
+          "title": "Sethna, Dahmen, and Myers (2001), Crackling noise",
+          "url": "https://doi.org/10.1038/35065675",
+          "note": "Scaling of intermittent collective responses in crackling systems."
+        },
+        {
+          "title": "Sethna et al. (1993), Hysteresis and hierarchies: Dynamics of disorder-driven first-order phase transformations",
+          "url": "https://arxiv.org/abs/cond-mat/9210018",
+          "note": "Disorder-controlled avalanches and a critical magnetization jump in the driven random-field Ising model."
+        }
+      ]
+    },
+    {
+      "id": "jamming",
+      "title": "Jamming and contact constraints",
+      "status": "Model result",
+      "mechanisms": [
+        "constraints",
+        "disorder"
+      ],
+      "body": "Compressing disordered particles can make them resist shear without forming a crystal or permanent bonds. Their contacts constrain motions that would otherwise let them rearrange. Jamming concerns the onset of mechanical rigidity in this contact network.\n\nConsider frictionless spheres with finite-range repulsion at zero temperature. The packing fraction $\\phi$ measures the fraction of space occupied. At low enough density, energy minimization removes overlaps and leaves particles unconstrained. Compression eventually produces a load-bearing contact structure. Above the jamming threshold, small shear deformations cost energy, giving a shear modulus, the linear ratio of shear stress to strain.\n\nConstraint counting provides a first estimate. In $d$ dimensions, $N$ particle centers have approximately $dN$ translational degrees of freedom. Each independent frictionless contact supplies one normal constraint. If $z$ is the mean number of contacts per particle, the number of contacts is $Nz/2$, suggesting $z\\simeq2d$ at marginal rigidity. Global motions and particles that are not constrained by the network must be treated separately. Geometry, redundant constraints, and force balance also matter; a contact count alone does not prove rigidity.\n\nNear the threshold, collective modes with very small restoring forces allow unusually easy distortions. O'Hern and colleagues' simulations connected this excess of low-frequency modes with the onset of pressure and elastic response in disordered sphere packings. The threshold is defined for a specified particle model and preparation protocol, rather than being a universal density for all granular matter.\n\nFriction, particle shape, attraction, and loading history change the available constraints. A stable arch in a funnel also relies on boundaries absent from a periodic packing. The contact network and its mechanical response, not crowding alone, determine whether a disordered assembly is rigid.",
+      "sources": [
+        {
+          "title": "O’Hern, Silbert, Liu, and Nagel (2003), Jamming at zero temperature and zero applied stress: The epitome of disorder",
+          "url": "https://jamming.research.yale.edu/files/papers/PhysRevE.68.011306.pdf",
+          "note": "Jamming thresholds, contact counting, elastic response, and low-frequency modes in frictionless repulsive packings."
+        }
+      ]
+    },
+    {
+      "id": "fracture",
+      "title": "Fracture and the energy released by a crack",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "instability",
+        "disorder"
+      ],
+      "body": "A scratch can make glass fail under a load that an otherwise similar specimen withstands. The crack concentrates stress near its tip and changes the elastic field throughout a much larger region. Extending it releases stored mechanical energy while breaking bonds and creating surfaces.\n\nGriffith's energetic criterion compares these two changes. The energy-release rate $G$ is the reduction in the appropriate mechanical potential energy per added projected crack area, including the effect of the loading apparatus. Crack advance becomes energetically possible when $G$ reaches the fracture resistance $G_c$. For an ideally brittle material, $G_c$ is the cost of the two newly created surfaces. Real fracture resistance can also include plastic deformation and other dissipation near the tip.\n\nFor an isolated crack of half-length $a$ in a large elastic plate under tensile stress $\\sigma$, Young's modulus $E$ sets the stiffness scale. The energy-release rate behaves as\n\n$$G\\sim\\frac{\\sigma^2a}{E},$$\n\nwith geometry and plane-stress or plane-strain conditions determining additional factors. A longer crack therefore reaches a fixed resistance at a smaller applied stress. The flaw's influence extends far beyond the bonds at its tip because the surrounding solid relaxes as it grows.\n\nReaching $G_c$ does not by itself determine whether growth is stable. The change of $G-G_c$ with crack extension depends on specimen geometry, material resistance, and whether the apparatus holds force or displacement fixed. Crack motion also emits stress waves and may branch or encounter regions of different toughness; fatigue introduces further history dependence. The useful collective variables are the advancing crack and its surrounding elastic field, which connect local separation to the load-bearing capacity of the whole specimen.",
+      "sources": [
+        {
+          "title": "Griffith (1921), The phenomena of rupture and flow in solids",
+          "url": "https://doi.org/10.1098/rsta.1921.0006",
+          "note": "Energetic criterion for brittle fracture and the dependence of strength on flaw size."
+        }
+      ]
+    }
+  ]
+}

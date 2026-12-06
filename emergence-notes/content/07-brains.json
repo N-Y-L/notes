@@ -1,0 +1,218 @@
+{
+  "number": 7,
+  "slug": "brains",
+  "title": "Brains: collective dynamics and the limits of explanation",
+  "intro": "Neurons are cells specialized for electrical and chemical signaling. Their interactions support activity on many scales, from a voltage pulse along one cell to patterns distributed across a network. This chapter follows those scales through rhythms, sensory representation, memory, decisions, learning, and navigation.\n\nSome mechanisms, such as the ionic currents underlying an action potential, have a detailed physical account. Others are best understood through models that show how a computation could occur. Recordings and interventions connect those models to biology: extracting a variable from neural activity shows that the activity contains information about it, while changing the activity tests its contribution to behavior.\n\nThe final entries examine two open problems. Neural criticality asks whether collective activity lies near a particular dynamical transition. Consciousness asks how neural organization relates to subjective experience. In both cases, progress depends on specifying which observations a proposed explanation predicts and how competing explanations differ.",
+  "entries": [
+    {
+      "id": "action-potentials",
+      "title": "Ion channels generate a traveling electrical pulse",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "feedback",
+        "collective-modes"
+      ],
+      "body": "A neuron is a cell specialized for electrical and chemical signaling. Its membrane separates fluids containing ions, electrically charged atoms or molecules. Membrane proteins called ion channels selectively allow these ions to pass. An action potential is a brief change in membrane voltage that regenerates as it travels, allowing a signal to propagate much farther than a passive pulse on a leaky membrane.\n\nIn the classic sodium-potassium mechanism, making the cell interior less negative opens sodium channels. Sodium entry raises the voltage further and opens more channels: positive feedback. Sodium-channel inactivation and delayed opening of potassium channels end the rise and repolarize the membrane. The ensuing refractory period, during which another spike is harder or impossible to initiate, separates successive events. [Hodgkin and Huxley](https://pmc.ncbi.nlm.nih.gov/articles/PMC1392413/) connected these processes quantitatively to measurements on the squid's large axon, the long cell extension along which signals travel.\n\nThe local current balance is $C_m\\dot V=I_{\\rm ext}-\\sum_a g_a(V,t)(V-E_a)$. Here $V$ is the voltage inside relative to outside, $C_m$ is capacitance per membrane area, and $I_{\\rm ext}$ is applied current per area. Each $g_a$ is a conductance per area, changing as channels open and close; $E_a$ is its reversal potential, where the ionic current changes direction. Current between adjacent membrane segments allows an excited segment to initiate the same process in its neighbor.\n\nThe propagating object is a coordinated voltage wave involving many channels. It does not require the same ions to travel the length of the axon. Chemical-energy-consuming pumps maintain the ionic concentration differences over longer times, while channel gating drives the rapid spike. Channel types and cell geometry determine the resulting wave shape, speed, and reliability.",
+      "sources": [
+        {
+          "title": "Hodgkin & Huxley (1952), A quantitative description of membrane current and its application to conduction and excitation in nerve",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1392413/",
+          "note": "Relates measured squid-axon ionic conductances to membrane excitation and action-potential propagation."
+        },
+        {
+          "title": "Gerstner et al. (2014), Neuronal Dynamics, section 2.2: Hodgkin–Huxley Model",
+          "url": "https://neuronaldynamics.epfl.ch/online/Ch2.S2.html",
+          "note": "Derives capacitive membrane dynamics and explains sodium and potassium gating, propagation prerequisites, and refractory behavior."
+        }
+      ]
+    },
+    {
+      "id": "neural-oscillations",
+      "title": "Excitation and inhibition generate a network rhythm",
+      "status": "Model result",
+      "mechanisms": [
+        "feedback",
+        "collective-modes"
+      ],
+      "body": "A population of neurons can oscillate even when its individual cells do not behave as autonomous clocks. Neurons communicate through synapses, connections that change the receiving cell's electrical state. Excitatory input promotes firing, while inhibitory input suppresses it in the operating regime considered here. Their interaction can create a repeating cycle of activation and suppression.\n\nLet $E$ and $I$ be average activities of excitatory and inhibitory populations. A simplified rate model is $\\tau_E\\dot E=-E+F(w_{EE}E-w_{EI}I+P)$ and $\\tau_I\\dot I=-I+F(w_{IE}E-w_{II}I+Q)$. Positive coefficients $w$ set coupling strengths, $P,Q$ are external drives, $\\tau_E,\\tau_I$ are response times, and $F$ maps total input to bounded activity. Excitation recruits inhibition; inhibition reduces excitation; reduced excitation then allows inhibition to fall. Suitable response times and gains make this cycle self-sustaining.\n\n[Wilson and Cowan](https://pubmed.ncbi.nlm.nih.gov/4332108/) showed how population models can support steady states, switching, and stable limit cycles—periodic trajectories that attract nearby states. The equations here simplify that approach. Oscillatory eigenvalues near a steady state identify a possible rhythm and its damping or growth, but the nonlinear dynamics determines whether an attracting cycle exists.\n\nA measured oscillation may instead be a damped response repeatedly excited by input, or a response to periodic external forcing. Its persistence after a drive is removed helps distinguish these cases. Population rhythms also need not require every cell to fire on every cycle: changes in the fraction of active neurons can generate a strong bulk signal. Connecting a rhythm to behavior requires a further step, such as changing its timing or coupling and measuring the resulting performance. Frequency alone does not specify what a network computes.",
+      "sources": [
+        {
+          "title": "Wilson & Cowan (1972), Excitatory and inhibitory interactions in localized populations of model neurons",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/4332108/",
+          "note": "Demonstrates steady states, multiple stable states, and limit cycles in interacting excitatory and inhibitory populations."
+        },
+        {
+          "title": "Gerstner et al. (2014), Neuronal Dynamics, section 20.2: Oscillations: good or bad?",
+          "url": "https://neuronaldynamics.epfl.ch/online/Ch20.S2.html",
+          "note": "Explains network oscillations, their relation to single-cell firing, and the stability of asynchronous population activity."
+        }
+      ]
+    },
+    {
+      "id": "population-coding",
+      "title": "A variable is represented across many neurons",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "information",
+        "coarse-graining"
+      ],
+      "body": "A neuron's firing rate is the number of electrical spikes it produces per unit time. A tuning curve describes how its average rate changes with a stimulus or behavior. A cell might fire most strongly during a northeastward reach while also responding to nearby directions. Its rate alone is therefore ambiguous. A population code uses the joint activity of many neurons to represent the variable more precisely.\n\nSuppose neuron $i$ has preferred direction $\\mathbf u_i$, a unit vector, and measured firing rate $r_i$. A population-vector decoder forms $\\mathbf p=\\sum_i(r_i-r_{i,0})\\mathbf u_i$, with baseline rates $r_{i,0}$. For uniformly distributed preferences and matching cosine-like tuning, components transverse to the movement cancel and the vector points along it. [Georgopoulos and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC6569382/) found that population vectors tracked reach direction in recordings from primate motor cortex, a brain region involved in movement.\n\nCombining responses can also reduce uncertainty. Independent fluctuations average down as more informative neurons are included. Shared fluctuations behave differently: if they change the population pattern in the same way as a change in the stimulus, no decoder can reliably tell the two apart. The pattern of correlations relative to the tuning curves matters more than whether correlations are simply positive or negative.\n\nA decoder is an explicit rule for extracting information from activity. Its success establishes that the variable is recoverable under the tested conditions. To explain the brain's computation, we must also determine how other neurons use that information and how perturbing the population affects behavior. The useful collective description is therefore the geometry and variability of the joint response, with respect to a specified stimulus or task.",
+      "sources": [
+        {
+          "title": "Georgopoulos, Kettner & Schwartz (1988), Primate motor cortex and free arm movements to visual targets in three-dimensional space. II. Coding of the direction of movement by a neuronal population",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6569382/",
+          "note": "Tests population-vector estimates of three-dimensional reach direction using directionally tuned motor-cortex neurons."
+        },
+        {
+          "title": "Moreno-Bote et al. (2014), Information-limiting correlations",
+          "url": "https://www.nature.com/articles/nn.3807",
+          "note": "Shows how noise correlations that resemble changes in the encoded variable can limit information in a neural population."
+        }
+      ]
+    },
+    {
+      "id": "attractor-memory",
+      "title": "Network dynamics completes a stored pattern",
+      "status": "Model result",
+      "mechanisms": [
+        "feedback",
+        "information"
+      ],
+      "body": "Content-addressable memory retrieves a pattern from a similar or incomplete cue, rather than from a numerical storage address. A dynamical implementation makes each stored pattern an attractor: nearby network states evolve toward it. Errors in the cue can then be corrected through interactions among the units.\n\nIn a Hopfield network, unit $i$ has binary state $s_i=\\pm1$. Define its local input as $h_i=\\sum_jw_{ij}s_j-\\theta_i$, where $w_{ij}$ are connection weights and $\\theta_i$ is a threshold. For symmetric weights and no self-couplings, the function $E=-\\tfrac12\\sum_{ij}w_{ij}s_is_j+\\sum_i\\theta_i s_i$ decreases whenever a unit changes to agree with a nonzero $h_i$. Repeatedly visiting every unit, updating one at a time, and leaving it unchanged when $h_i=0$ leads a finite network to a fixed point. This is a mathematical energy for the update rule.\n\nA simple storage prescription is $w_{ij}=N^{-1}\\sum_\\mu\\xi_i^\\mu\\xi_j^\\mu$ for $i\\ne j$, where $N$ is the number of units and $\\xi^\\mu$ are the patterns. The resulting connections reinforce agreements present across the stored patterns. [Hopfield's model](https://doi.org/10.1073/pnas.79.8.2554) showed how suitable patterns and sufficiently informative cues can produce reliable completion through collective relaxation.\n\nEach attractor has a basin: the starting states that converge to it. A damaged cue is corrected only while it remains in the appropriate basin. Too many or strongly correlated stored patterns cause interference, and unintended fixed points can appear. Simultaneous updates or asymmetric weights also remove the stated energy-descent guarantee. This model makes a specific memory mechanism understandable: distributed connections create robust retrieval regions, and retrieval errors arise when the cue or the stored associations send the dynamics into the wrong region.",
+      "sources": [
+        {
+          "title": "Hopfield (1982), Neural networks and physical systems with emergent collective computational abilities",
+          "url": "https://doi.org/10.1073/pnas.79.8.2554",
+          "note": "Introduces distributed pattern storage and retrieval through collective dynamics, with convergence under the specified symmetric asynchronous update rule."
+        },
+        {
+          "title": "Gerstner et al. (2014), Neuronal Dynamics, section 17.2: Hopfield Model",
+          "url": "https://neuronaldynamics.epfl.ch/online/Ch17.S2.html",
+          "note": "Derives energy descent and explains retrieval, storage limits, and unintended fixed points in Hopfield networks."
+        }
+      ]
+    },
+    {
+      "id": "perceptual-inference",
+      "title": "Combining uncertain sensory estimates",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "information",
+        "constraints"
+      ],
+      "body": "Vision and touch can each give an uncertain estimate of an object's height. Combining them can improve precision, but the more reliable cue should carry greater weight. This is a concrete example of perceptual inference: using sensory measurements to estimate the external conditions that produced them.\n\nLet $x_v$ and $x_h$ be independent, unbiased Gaussian measurements of a height $x$, with variances $\\sigma_v^2$ and $\\sigma_h^2$. Maximizing the joint likelihood gives $\\hat x=(x_v/\\sigma_v^2+x_h/\\sigma_h^2)/(1/\\sigma_v^2+1/\\sigma_h^2)$. Each weight is proportional to reliability, defined here as inverse variance. The combined estimate has variance $(1/\\sigma_v^2+1/\\sigma_h^2)^{-1}$. Equal uncertainties give an equal average; if one cue becomes very noisy, its weight tends to zero.\n\n[Ernst and Banks](https://www.nature.com/articles/415429a) measured visual and touch judgments of height, then used the separate uncertainties to predict their combination. Human judgments closely followed the prediction under the tested conditions. Changing visual uncertainty also changed its influence, linking the weighting rule to a controlled manipulation rather than just fitting one combined estimate.\n\nThe assumptions explain when the rule should change. Correlated errors reduce the amount of independent evidence, and cues from different objects should not automatically be fused. Prior knowledge can affect the estimate when some heights were more plausible before the measurements. These are computational questions about how evidence is combined. The neural implementation is a separate question: several circuits could approximate the same weighting rule. The experiment demonstrates a reliable population-level relation between sensory uncertainty and judgment, while leaving the responsible circuit operations to be identified.",
+      "sources": [
+        {
+          "title": "Ernst & Banks (2002), Humans integrate visual and haptic information in a statistically optimal fashion",
+          "url": "https://www.nature.com/articles/415429a",
+          "note": "Measures visual and touch uncertainty separately and tests the predicted reliability-weighted combination in height judgments."
+        }
+      ]
+    },
+    {
+      "id": "decision-accumulation",
+      "title": "Evidence accumulation and discrete choices",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "information",
+        "feedback"
+      ],
+      "body": "In a moving-dot display, individual observations may give only weak evidence for leftward or rightward motion. Combining observations over time can improve a judgment. Evidence-accumulation models describe this process with a decision variable that changes until it reaches a stopping boundary, converting a fluctuating input stream into one of two choices.\n\nA drift-diffusion model writes $dx=v\\,dt+\\sigma\\,dW_t$, where $x$ is accumulated evidence, $v$ its mean drift, $\\sigma$ the noise amplitude, and $W_t$ a Wiener process with increment variance $dt$. Starting at zero between symmetric bounds, a larger boundary separation increases the probability of choosing the drift-favored direction and increases the mean decision time. This produces a speed-accuracy tradeoff. Observed reaction time also includes sensory and movement delays.\n\n[Shadlen and Newsome](https://journals.physiology.org/doi/10.1152/jn.2001.86.4.1916) recorded activity related to motion judgments in the lateral intraparietal area, a region of monkey cortex. Some responses resembled an evolving accumulation signal. Later, [Katz and colleagues](https://www.nature.com/articles/nature18617) reversibly inactivated this area and a sensory motion area during related tasks. Inactivation of the sensory area impaired performance, whereas inactivation of the strongly decision-correlated area had no measurable effect on the tested decisions. The correlation therefore did not establish that this area was necessary for the computation under those conditions.\n\nThe distinction matters at both the population and single-trial levels. A gradual ramp averaged over trials could reflect gradual accumulation on each trial, or abrupt changes occurring at different times. Models should therefore explain choice probabilities, response-time distributions, and suitably resolved activity. The reduction to a decision variable is useful when it predicts these observables; locating its neural implementation additionally requires causal tests.",
+      "sources": [
+        {
+          "title": "Shadlen & Newsome (2001), Neural Basis of a Perceptual Decision in the Parietal Cortex (Area LIP) of the Rhesus Monkey",
+          "url": "https://journals.physiology.org/doi/10.1152/jn.2001.86.4.1916",
+          "note": "Records parietal neuronal responses associated with motion judgments and examines their relation to evidence accumulation."
+        },
+        {
+          "title": "Katz et al. (2016), Dissociated functional significance of decision-related activity in the primate dorsal stream",
+          "url": "https://www.nature.com/articles/nature18617",
+          "note": "Compares recordings and reversible inactivation in sensory motion and parietal areas, finding different causal effects despite strong decision correlations."
+        }
+      ]
+    },
+    {
+      "id": "synaptic-learning",
+      "title": "Activity changes the connections that shape future activity",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "learning",
+        "feedback"
+      ],
+      "body": "A synapse is a connection through which a sending neuron influences a receiving neuron. Synaptic plasticity is a lasting change in that connection's efficacy. It provides one route by which experience changes future responses: activity modifies connections, and those modified connections alter the activity produced by later inputs.\n\nSpike timing can determine the direction of modification. In [Bi and Poo's experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC6793365/) on cultured rat neurons, repeated pairs of electrical spikes strengthened certain synapses when the sending cell fired shortly before the receiving cell. Reversing the order favored weakening. The result also depended on the receiving cell type and the initial connection strength.\n\nA schematic timing rule is $\\Delta w=A_+e^{-\\Delta t/\\tau_+}$ for $\\Delta t>0$ and $\\Delta w=-A_-e^{\\Delta t/\\tau_-}$ for $\\Delta t<0$. Here $\\Delta t=t_{\\rm post}-t_{\\rm pre}$ is the receiving spike time minus the sending spike time, $w$ is connection strength, $A_\\pm$ set change amplitudes, and $\\tau_\\pm$ set timing windows. Inputs that repeatedly precede a receiving cell's activity can be reinforced. The rule is sensitive to temporal relationships, however caused; it cannot by itself distinguish direct influence from two cells responding to a common input.\n\nFast activity and slower connection changes form a coupled dynamical system. Depending on the circuit, this interaction can develop selectivity, strengthen associations, or organize attractors that support memory. Unbounded reinforcement can also produce excessive excitation, so other mechanisms must regulate connection strength or overall activity. A measured plasticity rule supplies a local mechanism; explaining a learned behavior requires showing how its accumulated changes reorganize the relevant network responses.",
+      "sources": [
+        {
+          "title": "Bi & Poo (1998), Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6793365/",
+          "note": "Measures how repeated paired spikes change synapses as a function of timing, initial strength, and receiving cell type; the exponential rule here is schematic."
+        }
+      ]
+    },
+    {
+      "id": "cognitive-maps",
+      "title": "Population activity represents spatial position",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "information",
+        "networks"
+      ],
+      "body": "An animal can return to a place despite changes in its view or direction of travel. A cognitive map is an internal representation of spatial relations that can support such navigation. Neural recordings make one part of this idea concrete: patterns of activity vary systematically with location, allowing position to be inferred from them.\n\nPlace cells are neurons active around particular locations in an environment. Grid cells have multiple active locations arranged approximately as a triangular lattice. [Hafting and colleagues](https://www.nature.com/articles/nature03721) found grid cells in the entorhinal cortex, a region connected with the hippocampus, which is involved in spatial behavior and memory. Nearby grid cells shared spacing and orientation but differed in spatial phase, the offset of their firing lattices.\n\nPeriodicity creates an ambiguity. Cells with different phases but the same lattice can distinguish positions within one repeating cell of the lattice; they cannot distinguish positions separated by a common lattice vector. Combining different spacings can extend the unambiguous range. The relevant representation is therefore distributed across cells and scales.\n\nNavigation also requires updating position from movement. Ideal path integration is $\\mathbf x(t)=\\mathbf x(0)+\\int_0^t\\mathbf v(s)\\,ds$, with position $\\mathbf x$ and velocity $\\mathbf v$. Errors accumulate, so landmarks can correct the estimate. In a continuous-attractor model, a localized activity pattern moves through a continuous family of stable population states as position changes. This supplies a possible mechanism for updating the representation. Spatial firing patterns, their response to landmark removal, and the dynamics of the full population provide different tests of that mechanism. Representing location and computing its update are related but distinct achievements.",
+      "sources": [
+        {
+          "title": "Hafting et al. (2005), Microstructure of a spatial map in the entorhinal cortex",
+          "url": "https://www.nature.com/articles/nature03721",
+          "note": "Documents triangular spatial firing patterns, shared grid spacing and orientation, differing phases, and relationships to landmarks."
+        },
+        {
+          "title": "O’Keefe & Dostrovsky (1971), The hippocampus as a spatial map. Preliminary evidence from unit activity in the freely-moving rat",
+          "url": "https://doi.org/10.1016/0006-8993(71)90358-1",
+          "note": "Reports location-selective hippocampal activity during movement in rats."
+        }
+      ]
+    },
+    {
+      "id": "brain-criticality",
+      "title": "Neural cascades and the criticality hypothesis",
+      "status": "Open interpretation",
+      "mechanisms": [
+        "instability",
+        "collective-modes"
+      ],
+      "body": "Some neural recordings contain cascades with many small events and a few very large ones. A neuronal avalanche is a cluster of detected activity events separated from other clusters by a specified period of inactivity. Its size distribution depends on recording coverage, detection thresholds, and time bins. A broad distribution motivates a criticality hypothesis, but does not alone identify a critical state.\n\nA branching process provides a useful comparison. Each active event produces, on average, $m$ descendants. For $m<1$, the expected activity decays; for $m>1$, an unbounded model allows a nonzero probability of continued growth. The boundary is $m=1$. With a nondegenerate offspring distribution of finite variance, critical branching produces a power-law tail in total cascade size. This connects broad cascades to a balance between fading and amplification.\n\n[Beggs and Plenz](https://pubmed.ncbi.nlm.nih.gov/14657176/) reported avalanche statistics in rat cortical tissue that helped motivate this interpretation. Neural networks also contain inhibition, recurrent connections, continuing input, and finite populations, so their events need not form an independent branching process. [Touboul and Destexhe](https://arxiv.org/abs/1503.08033) constructed noncritical dynamics with power-law statistics and scaling signatures, demonstrating that these observations are insufficient to identify criticality.\n\nA stronger test combines statistics with a proposed control parameter and a response to perturbation. Changing the parameter should alter propagation in the predicted way, and scaling should remain consistent as the sampled system size changes. A claim that the network regulates itself toward the transition also needs a mechanism for that regulation. The scientific target is a specified collective propagation regime. Whether that regime improves a particular computation is another prediction to test, with both the computation and the comparison state defined.",
+      "sources": [
+        {
+          "title": "Beggs & Plenz (2003), Neuronal avalanches in neocortical circuits",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14657176/",
+          "note": "Reports avalanche-size statistics and branching estimates in rat neocortical preparations."
+        },
+        {
+          "title": "Touboul & Destexhe (2017), Power-law statistics and universal scaling in the absence of criticality",
+          "url": "https://arxiv.org/abs/1503.08033",
+          "note": "Constructs noncritical network and stochastic models with power-law avalanche statistics and scaling signatures."
+        }
+      ]
+    },
+    {
+      "id": "consciousness",
+      "title": "Consciousness and neural organization",
+      "status": "Open interpretation",
+      "mechanisms": [
+        "information",
+        "networks"
+      ],
+      "body": "Consciousness, in the sense used here, is subjective experience: what it is like to see a color, hear a sound, or feel pain. Its contents must be distinguished from wakefulness, task performance, and the ability to report. These provide evidence about experience, but are not interchangeable with it. An account of consciousness must explain which neural processes support experience and why different processes accompany different contents.\n\nExperiments can compare neural responses across states and test the effects of interventions. [Casali and colleagues](https://pubmed.ncbi.nlm.nih.gov/23946194/) used magnetic stimulation to perturb the cortex, the brain's outer sheet of neural tissue, and measured the complexity of the resulting electrical response. Their perturbational complexity index distinguished the studied conditions across wakefulness, sleep, anesthesia, and brain injury. This provides an empirically useful relation between neural response and conscious state within those conditions.\n\nCompeting theories make different organizational proposals. Global neuronal workspace theory emphasizes information becoming widely available to other brain systems. Integrated information theory relates experience to internal causal organization that cannot be reduced to independent parts. A [2025 preregistered comparison](https://www.nature.com/articles/s41586-025-08888-1) tested predictions from both theories about conscious visual content. The results supported some predictions and challenged others. Because the predictions and interpretation criteria were specified in advance, disagreements could be tied to particular observations rather than adjusted entirely after the result.\n\nThe explanatory difficulty is connecting measurable processes to experience itself. A signal associated with a report may also reflect attention, memory, or preparation to act. A proposed mechanism must distinguish these contributions and state which changes should alter experience. Emergence names the hoped-for relation between neural organization and experience; the substantive work lies in deriving discriminating predictions and testing them. A generally accepted account of that relation remains open.",
+      "sources": [
+        {
+          "title": "Casali et al. (2013), A theoretically based index of consciousness independent of sensory processing and behavior",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23946194/",
+          "note": "Tests a complexity measure of cortical responses to magnetic stimulation across specified human conscious states and clinical conditions."
+        },
+        {
+          "title": "Cogitate Consortium et al. (2025), Adversarial testing of global neuronal workspace and integrated information theories of consciousness",
+          "url": "https://www.nature.com/articles/s41586-025-08888-1",
+          "note": "Compares preregistered predictions from two consciousness theories using several neural measurement methods, supporting some predictions and challenging others."
+        }
+      ]
+    }
+  ]
+}

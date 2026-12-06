@@ -1,0 +1,243 @@
+{
+  "number": 3,
+  "slug": "quantum",
+  "title": "Quantum matter makes new excitations",
+  "intro": "The effective particles in matter need not coincide with its microscopic constituents. A phonon is a quantum of coordinated atomic motion. A Fermi-liquid quasiparticle carries electronic charge but has a dispersion and lifetime modified by the surrounding electrons. A fractional quantum Hall quasihole has charge and exchange statistics that emerge from the correlated many-electron state.\n\nThe chapter follows these excitations and the states that support them. Bose condensation describes macroscopic occupation of an orbital, while superfluidity and superconductivity concern phase stiffness and response. Mott insulation and Anderson localization suppress transport through interactions and coherent disorder scattering, respectively. Intrinsic topological order and topological bands then show two different ways in which quantum states carry structure beyond an ordinary local order parameter. In each case, identifying the excitation or response is the first step toward determining the low-energy description and its range of validity.",
+  "entries": [
+    {
+      "id": "fermi-liquid",
+      "title": "Fermi liquids and long-lived quasiparticles",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "constraints",
+        "collective-modes"
+      ],
+      "body": "Many metals behave at low temperature like electron gases with altered masses and interactions, even when microscopic repulsion is substantial. Landau's Fermi-liquid theory describes their low-energy excitations as quasiparticles: particles dressed by the response of the surrounding electrons, with a sufficiently narrow energy width to remain identifiable.\n\nA Fermi surface separates occupied and unoccupied momentum states at zero temperature in a noninteracting gas. In a Fermi liquid, a corresponding surface survives. For volume $V$, quasiparticle energy $\\epsilon^*_{\\mathbf p}$, and residual interaction $f_{\\mathbf p\\mathbf p'}$, the energy change due to small occupation changes $\\delta n_{\\mathbf p}$ can be expanded as\n\n$$\\delta E=\\sum_{\\mathbf p}\\epsilon^*_{\\mathbf p}\\delta n_{\\mathbf p}+\\frac{1}{2V}\\sum_{\\mathbf p,\\mathbf p'}f_{\\mathbf p\\mathbf p'}\\delta n_{\\mathbf p}\\delta n_{\\mathbf p'}.$$\n\nSpin labels are suppressed. A quasiparticle retains the electron's charge and, in a spin-rotation-invariant setting, its spin quantum number. Its velocity differs from the bare value. The interaction term also modifies compressibility and magnetic susceptibility, so replacing the electron mass alone is insufficient.\n\nPauli exclusion blocks most final scattering states near the Fermi surface. In a conventional three-dimensional Fermi liquid, the quasiparticle energy width behaves as $\\Gamma\\propto\\epsilon^2+(\\pi k_BT)^2$, where $\\epsilon$ is measured from the chemical potential. At zero temperature, $\\Gamma/|\\epsilon|\\to0$ as $\\epsilon\\to0$: lower-energy excitations become better defined. The same description gives a heat capacity linear in temperature, with coefficient set by the quasiparticle density of states.\n\nThis low-energy organization can fail in one dimension, at some quantum critical points, or when another phase intervenes. Spectral line widths and thermodynamic responses must therefore agree with the quasiparticle picture. A fitted effective mass by itself does not establish that the corresponding excitation is long lived.",
+      "sources": [
+        {
+          "title": "Shankar (1994), Renormalization-group approach to interacting fermions",
+          "url": "https://arxiv.org/abs/cond-mat/9307009",
+          "note": "Fermi-liquid behavior and competing instabilities from a renormalization-group treatment."
+        },
+        {
+          "title": "Coleman, Many-Body Physics: The Unfinished Frontier",
+          "url": "https://www.physics.rutgers.edu/~coleman/620/mbody/unfinished_frontier.pdf",
+          "note": "Dressed fermionic quasiparticles and their low-energy effective description."
+        }
+      ]
+    },
+    {
+      "id": "phonons",
+      "title": "Phonons: quantized lattice vibrations",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "collective-modes",
+        "coarse-graining"
+      ],
+      "body": "A neutron can scatter from a crystal and transfer a definite energy without adding or removing an atom. It can instead create a phonon, one quantum of a collective vibrational mode.\n\nFor a periodic chain of atoms with mass $M$, spacing $a$, displacement $u_j$, momentum $p_j$, and nearest-neighbor spring constant $\\kappa$, the harmonic Hamiltonian and mode frequency $\\omega_k$ at wave number $k$ are\n\n$$H=\\sum_j\\left[\\frac{p_j^2}{2M}+\\frac\\kappa2(u_{j+1}-u_j)^2\\right],\\qquad \\omega_k=2\\sqrt{\\frac\\kappa M}\\left|\\sin\\frac{ka}{2}\\right|.$$\n\nThe normal modes labeled by $k$ are coordinated patterns that oscillate independently. Transforming to these coordinates makes $H$ a sum of harmonic oscillators, with energies $\\hbar\\omega_k(n_k+1/2)$. Increasing integer $n_k$ by one adds a phonon.\n\nA mode extends through the crystal, but superposing nearby wave numbers produces a wave packet that propagates at group velocity $d\\omega_k/dk$. No atom travels with it across the sample. A one-phonon state has zero mean displacement; its energy appears in displacement and momentum fluctuations. A classical lattice wave is instead represented by a coherent superposition of occupation numbers with an oscillating mean displacement. Quantizing a collective coordinate therefore introduces distinct quantum states of the same atomic motion.\n\nAt small $|k|a$, $\\omega_k\\simeq a\\sqrt{\\kappa/M}|k|$, recovering continuum sound. Anharmonicity allows phonons to interact and decay. A particle description remains useful when a mode's width is small relative to its frequency. Crystal momentum $\\hbar k$ is defined modulo a reciprocal-lattice momentum and is not generally the sample's total mechanical momentum. Long-lived modes provide a compact account of energy transport and scattering without requiring the motion of every atom to be tracked.",
+      "sources": [
+        {
+          "title": "Tong, Solid State Physics, Ch. 4: Phonons",
+          "url": "https://www.damtp.cam.ac.uk/user/tong/aqm/solid4.pdf",
+          "note": "Normal modes, quantization, phonon dispersion, and anharmonic effects."
+        }
+      ]
+    },
+    {
+      "id": "bose-condensation",
+      "title": "Bose–Einstein condensation and macroscopic occupation",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "constraints",
+        "collective-modes"
+      ],
+      "body": "Bose–Einstein condensation is macroscopic occupation of a one-particle orbital. More precisely, trace out all but one particle and normalize the resulting one-particle density matrix to trace $N$, the total particle number. Its matrix elements describe single-particle coherence between positions, and its eigenvalues are orbital occupations that sum to $N$. Condensation occurs when one eigenvalue is proportional to $N$. For a uniform ideal gas this state is the zero-momentum orbital. The macroscopic occupation describes a many-particle state; it does not bind the particles into one object.\n\nFor noninteracting bosons of mass $m$, the occupation of a level of energy $\\epsilon$ is $[e^{(\\epsilon-\\mu)/(k_BT)}-1]^{-1}$. Taking the lowest energy as zero, the chemical potential $\\mu$ approaches zero from below as the gas is cooled. In three dimensions, the excited states can then hold at most\n\n$$n_{\\rm ex}=\\frac{\\zeta(3/2)}{\\lambda_T^3},\\qquad \\lambda_T=\\sqrt{\\frac{2\\pi\\hbar^2}{mk_BT}}.$$\n\nHere $n_{\\rm ex}$ is excited-state number density, $\\lambda_T$ the thermal wavelength, and $\\zeta(3/2)=\\sum_{j=1}^{\\infty}j^{-3/2}$. At total density $n$, the transition satisfies $n\\lambda_T^3=\\zeta(3/2)$. Below this temperature $T_c$, particles exceeding the thermal capacity occupy the ground state. Writing the ground-state population as $N_0$, the condensate fraction is $N_0/N=1-(T/T_c)^{3/2}$.\n\nThis saturation mechanism requires Bose statistics but no attraction. Collisions are nevertheless important for equilibrating experimental gases. Penrose and Onsager's density-matrix criterion extends the definition to interacting or nonuniform systems: an eigenvalue of order $N$ identifies condensation, and its eigenfunction identifies the occupied orbital. That orbital need not be a plane wave.\n\nThe first dilute rubidium experiments observed a narrow component whose population grew on cooling. Trap geometry changes the available excited states, so the uniform-gas formulas do not apply unchanged. A uniform ideal gas in one or two dimensions has no finite-temperature condensation in the thermodynamic limit. Condensation also differs from superfluidity: occupation is a property of the state, whereas persistent flow depends on its response and accessible excitations.",
+      "sources": [
+        {
+          "title": "Tong, Statistical Physics, §3.5: Bose–Einstein Condensation",
+          "url": "https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S3.html",
+          "note": "Excited-state saturation and the dimension dependence of ideal-gas condensation."
+        },
+        {
+          "title": "Anderson et al. (1995), Observation of Bose-Einstein Condensation in a Dilute Atomic Vapor",
+          "url": "https://doi.org/10.1126/science.269.5221.198",
+          "note": "Observation of condensation in a trapped dilute rubidium gas."
+        },
+        {
+          "title": "Penrose and Onsager (1956), Bose-Einstein Condensation and Liquid Helium",
+          "url": "https://doi.org/10.1103/PhysRev.104.576",
+          "note": "Macroscopic-eigenvalue criterion for condensation in an interacting Bose system."
+        }
+      ]
+    },
+    {
+      "id": "superfluidity",
+      "title": "Superfluidity: excitations and persistent flow",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "collective-modes",
+        "constraints"
+      ],
+      "body": "A fluid current decays by transferring energy and momentum to other degrees of freedom. Superfluid flow can persist because the excitation spectrum and the possible changes of its collective phase restrict those decay processes.\n\nFor a homogeneous fluid moving past a weak obstacle, an excitation of momentum $\\mathbf p$ and rest-frame energy $\\epsilon(\\mathbf p)$ has energy balance $\\epsilon(\\mathbf p)-\\mathbf v\\cdot\\mathbf p$. Emission cannot lower the energy if this remains positive. For an isotropic spectrum, Landau's criterion is\n\n$$v<v_L,\\qquad v_L=\\min_{p>0}\\frac{\\epsilon(p)}p.$$\n\nThis tests a specified excitation channel, rather than proving stability against every possible disturbance.\n\nFor a dilute Bose gas of particles of mass $m$, with repulsive contact coupling $g$ and number density $n$, Bogoliubov theory gives $\\epsilon(p)=\\sqrt{[p^2/(2m)][p^2/(2m)+2gn]}$. At low momentum it becomes $cp$, with $c=\\sqrt{gn/m}$, and this spectrum gives $v_L=c$. The ideal gas has quadratic excitations and zero Landau threshold. Condensation alone has therefore not supplied this energetic obstruction to decay.\n\nPhase stiffness is the free-energy cost of a spatial variation in the collective phase $\\theta$. For a neutral condensate, $\\mathbf v_s=(\\hbar/m)\\nabla\\theta$. Single-valuedness quantizes circulation around a loop avoiding vortex cores in units of $h/m$. Changing the winding requires the phase to become undefined somewhere along the process, for example when a vortex crosses the flowing channel. Such a phase slip connects states that cannot be joined by a small smooth phase deformation.\n\nBoundaries, obstacles, and thermal fluctuations can enable vortex nucleation at velocities below the elementary-excitation estimate. Different channels can thus have different critical velocities for the same fluid. The superfluid fraction measured by flow or rotational response also need not equal the condensate fraction: phase rigidity, occupation, and metastability are related but distinct properties.",
+      "sources": [
+        {
+          "title": "Dalibard (2016), Interacting gases and the Landau criterion, Collège de France",
+          "url": "https://www.college-de-france.fr/en/agenda/lecture/quantum-coherence-and-superfluidity-in-atomic-gases/interacting-gases-and-the-landau-criterion",
+          "note": "Interactions, metastable currents, and the Landau criterion."
+        },
+        {
+          "title": "Floerchinger, Quantum Field Theory 1, Lecture 14",
+          "url": "https://www.tpi.uni-jena.de/~floerchinger/qft1/lecture14/",
+          "note": "Bogoliubov dispersion and the sound-speed Landau threshold."
+        }
+      ]
+    },
+    {
+      "id": "superconductivity",
+      "title": "Superconductivity and electromagnetic phase stiffness",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "collective-modes",
+        "symmetry"
+      ],
+      "body": "A superconductor exhibits the Meissner effect: in an appropriate equilibrium regime, magnetic field is expelled from its bulk. This response distinguishes it from a hypothetical perfect conductor, which would preserve previously trapped flux when its resistance vanished.\n\nIn conventional superconductors, lattice vibrations can mediate an effective attraction between electrons near the Fermi surface. The Bardeen–Cooper–Schrieffer state coherently combines many overlapping Cooper pairs. For isotropic pairing, let $\\xi_{\\mathbf k}$ be normal-state energy relative to the chemical potential and $\\Delta$ the gap. The fermionic excitation energies are\n\n$$E_{\\mathbf k}=\\sqrt{\\xi_{\\mathbf k}^2+|\\Delta|^2},$$\n\nPairing changes the excitation spectrum, while phase stiffness determines the long-wavelength current response.\n\nWrite an effective pair field as $\\Psi=\\sqrt{n_p}e^{i\\theta}$. With pair charge $q_p=-2e$, its gauge-invariant momentum is $\\hbar\\nabla\\theta-q_p\\mathbf A$. For effective pair mass $m_p$, a local continuum model with a positive quadratic cost for this momentum gives\n\n$$\\mathbf j=\\frac{n_pq_p}{m_p}(\\hbar\\nabla\\theta-q_p\\mathbf A).$$\n\nThe ratio $n_p/m_p$ parametrizes superfluid stiffness; in a material it need not be obtained by simply counting microscopic pairs. Taking a curl in a vortex-free region gives $\\nabla\\times\\mathbf j=-(n_pq_p^2/m_p)\\mathbf B$. Maxwell's equations then imply exponential field penetration with length $\\lambda=\\sqrt{m_p/(\\mu_0n_pq_p^2)}$ in SI units, where $\\mu_0$ is the vacuum permeability. The phase depends on gauge, but this magnetic response does not.\n\nType-II superconductors can admit quantized flux vortices, whose motion dissipates energy. Strong current, temperature, or field can also destroy the superconducting response. Unconventional superconductors may have gap nodes and pairing mechanisms different from lattice-mediated attraction. The common macroscopic feature is electromagnetic phase stiffness; the isotropic BCS construction supplies one microscopic realization.",
+      "sources": [
+        {
+          "title": "Bardeen, Cooper and Schrieffer (1957), Theory of Superconductivity",
+          "url": "https://doi.org/10.1103/PhysRev.108.1175",
+          "note": "Microscopic pairing theory and the excitation gap of conventional superconductors."
+        },
+        {
+          "title": "MIT, Applied Superconductivity, Lecture 10",
+          "url": "https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/resources/lecture10/",
+          "note": "Supercurrent, London response, and flux quantization."
+        }
+      ]
+    },
+    {
+      "id": "mott-insulator",
+      "title": "Mott insulation and the separation of charge and spin scales",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "constraints",
+        "collective-modes"
+      ],
+      "body": "A partially filled noninteracting band normally permits conduction. Strong interactions can instead make charge transfer costly and produce a Mott insulator. The one-orbital Hubbard model isolates this competition:\n\n$$H=-t\\sum_{\\langle ij\\rangle,\\sigma}(c^\\dagger_{i\\sigma}c_{j\\sigma}+\\mathrm{h.c.})+U\\sum_i n_{i\\uparrow}n_{i\\downarrow}.$$\n\nHere $c^\\dagger_{i\\sigma}$ creates an electron of spin $\\sigma$ at site $i$, $c_{i\\sigma}$ removes one, and $n_{i\\sigma}=c^\\dagger_{i\\sigma}c_{i\\sigma}$ is the number operator. The parameters $t$ and $U>0$ are nearest-neighbor hopping energy and the cost of double occupancy. The Hermitian conjugate supplies reverse hopping. At one electron per site, hopping tends to create a doubly occupied site and an empty site. It gains kinetic energy but costs interaction energy.\n\nIn the atomic limit $t=0$, the cost is explicit. When $U$ is large compared with the bandwidth, the range of noninteracting band energies, finite hopping need not restore mobile charge. A useful diagnostic is the charge gap\n\n$$\\Delta_c=E_0(N+1)+E_0(N-1)-2E_0(N),$$\n\nwhere $E_0(N)$ is the ground-state energy with $N$ electrons. A positive gap in the thermodynamic limit separates particle-addition and particle-removal thresholds. Meanwhile, virtual hopping generates spin exchange of order $4t^2/U$. Low-energy spin excitations can remain active far below the charge-transfer scale.\n\nThe effective low-energy variables are then local moments rather than freely moving electrons. Magnetic order may accompany this state, but the strong-coupling charge gap and an ordering-induced band gap have different origins. Filling matters as much as interaction strength: the same argument does not guarantee insulation away from integer occupancy. Additional orbitals and lattice motion complicate real materials. Ultracold bosons in optical lattices offer a separate realization in which repulsion suppresses number fluctuations at integer filling, with different particle statistics but the same basic competition between hopping and interaction energy.",
+      "sources": [
+        {
+          "title": "Hubbard (1963), Electron correlations in narrow energy bands",
+          "url": "https://doi.org/10.1098/rspa.1963.0204",
+          "note": "On-site electronic correlations and the competition between atomic and band limits."
+        },
+        {
+          "title": "Greiner et al. (2002), Quantum phase transition from a superfluid to a Mott insulator in a gas of ultracold atoms",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11780110/",
+          "note": "Interaction-driven Mott transition of bosonic atoms in an optical lattice."
+        }
+      ]
+    },
+    {
+      "id": "anderson-localization",
+      "title": "Anderson localization by coherent scattering",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "disorder",
+        "information"
+      ],
+      "body": "Random scattering can slow a classical random walk, but a coherent wave can cease spreading altogether. Interference among repeated scattering paths produces Anderson localization even without classical barriers enclosing each localized state.\n\nFor a one-dimensional lattice, the stationary amplitude $\\psi_j$ obeys\n\n$$E\\psi_j=-t(\\psi_{j+1}+\\psi_{j-1})+V_j\\psi_j.$$\n\nThe hopping energy is $t$ and the static on-site energies $V_j$ are independent random variables. Without disorder, eigenstates are extended waves. For generic uncorrelated disorder in this model, eigenstates are exponentially localized, with envelope $|\\psi_j|\\sim e^{-|j-j_0|a/\\xi}$. Here $j_0$ is a localization center, $a$ the lattice spacing, and $\\xi$ the localization length. Weak disorder can make $\\xi$ much larger than an experimental sample.\n\nA wave packet is a superposition of eigenstates. When the participating states are localized, their evolving phases do not produce ordinary indefinite diffusion. Replacing every scattering amplitude by an independent probability would discard the interference responsible for this result. In three dimensions, localized and extended states can occur at different energies, separated by a mobility edge. The dimensional and symmetry assumptions therefore belong to the localization prediction.\n\nSaturated wave-packet expansion and exponentially suppressed transmission are useful signatures, provided absorption and finite-time trapping are distinguished from coherent localization. Absorption removes wave intensity; localization redistributes a conserved wave into spatially confined states. Inelastic scattering, time-dependent disorder, or interactions can restore transport by opening additional processes. Localization of an interacting many-body system is a separate question. The single-particle result already shows how a wave interacting with many scattering sites can acquire a collective transport length without requiring many occupied particles.",
+      "sources": [
+        {
+          "title": "Anderson (1958), Absence of Diffusion in Certain Random Lattices",
+          "url": "https://doi.org/10.1103/PhysRev.109.1492",
+          "note": "Suppression of quantum diffusion by static disorder."
+        },
+        {
+          "title": "Abrahams et al. (1979), Scaling Theory of Localization: Absence of Quantum Diffusion in Two Dimensions",
+          "url": "https://doi.org/10.1103/PhysRevLett.42.673",
+          "note": "Dimensional scaling of coherent noninteracting disordered transport."
+        }
+      ]
+    },
+    {
+      "id": "fractionalization-anyons",
+      "title": "Fractional charge and anyonic statistics",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "topology",
+        "collective-modes"
+      ],
+      "body": "A two-dimensional electron fluid can support a localized excitation of charge $+e/3$, although every electron has charge $-e$. The excitation is a deficit spread across a correlated many-electron state. Fractionalization assigns new quantum numbers to that collective excitation without subdividing an electron.\n\nLaughlin's state at filling $\\nu=1/m$, with odd integer $m\\geq3$, makes the construction explicit. Filling is the ratio of electron number to the degeneracy of a Landau level, a quantized cyclotron-energy level. With $z_j=x_j+iy_j$ and magnetic length $\\ell_B=\\sqrt{\\hbar/(e|B|)}$, a suitable field convention gives\n\n$$\\Psi_m\\propto\\prod_{i<j}(z_i-z_j)^m\\exp\\!\\left[-\\sum_i\\frac{|z_i|^2}{4\\ell_B^2}\\right].$$\n\nThe zeros suppress close electron pairs and reduce repulsive interaction energy. Multiplying by $\\prod_i(z_i-\\eta)$ creates a quasihole near $\\eta$. In the screened Laughlin-fluid regime, its integrated electron deficit carries charge $+e/m$. The electron number is unchanged; compensating charge lies elsewhere, for example at the droplet edge.\n\nArovas, Schrieffer, and Wilczek evaluated the geometric phase of slowly moving quasiholes. After subtracting ordinary electromagnetic and dynamical phases, taking one quasihole fully around another contributes statistical phase of magnitude $2\\pi/m$. An exchange has magnitude $\\pi/m$, with sign set by orientation and field convention. These are Abelian anyons: exchanges act by commuting scalar phases, rather than the bosonic or fermionic exchange signs of the constituents.\n\nThe calculation requires a gapped correlated bulk and well-separated quasiholes moved slowly enough to avoid other excitations. The wavefunction is exact for special interactions and approximates a phase realized more generally. Interferometry at $\\nu=1/3$ has observed phase slips consistent with the predicted full-winding phase, in devices designed to suppress charging effects. Charge, spatial profile, and interference thus provide distinct tests of the emergent excitation.",
+      "sources": [
+        {
+          "title": "Laughlin (1983), Anomalous Quantum Hall Effect: An Incompressible Quantum Fluid with Fractionally Charged Excitations",
+          "url": "https://doi.org/10.1103/PhysRevLett.50.1395",
+          "note": "Laughlin trial state and fractionally charged quasiholes."
+        },
+        {
+          "title": "Arovas, Schrieffer and Wilczek (1984), Fractional Statistics and the Quantum Hall Effect",
+          "url": "https://doi.org/10.1103/PhysRevLett.53.722",
+          "note": "Geometric-phase calculation of quasihole charge and fractional statistics."
+        },
+        {
+          "title": "Nakamura et al. (2020), Direct observation of anyonic braiding statistics",
+          "url": "https://arxiv.org/abs/2006.14115",
+          "note": "Interference phase slips consistent with a full-winding anyonic phase at filling 1/3."
+        }
+      ]
+    },
+    {
+      "id": "topological-order",
+      "title": "Intrinsic topological order in the toric code",
+      "status": "Model result",
+      "mechanisms": [
+        "topology",
+        "constraints"
+      ],
+      "body": "Different quantum ground states can agree on every local measurement while differing in observables that wind around the whole system. Kitaev's toric code gives an exactly solvable example of intrinsic topological order, with both nonlocal state structure and fractionalized excitations.\n\nPlace a spin-$1/2$ on every edge of a square lattice with periodic boundaries in both directions. This gives a torus, with Hamiltonian\n\n$$H=-J_e\\sum_s A_s-J_m\\sum_p B_p.$$\n\nThe operator $A_s$ is the product of Pauli $X$ operators on edges meeting vertex $s$; $B_p$ is the product of Pauli $Z$ operators around plaquette $p$, an elementary square. They commute because a vertex and plaquette share either zero or two edges. Positive $J_e,J_m$ favor $A_s=B_p=+1$.\n\nThese local constraints leave four ground states on the torus. Operators in a small contractible region cannot distinguish them, while loops winding around the two independent torus directions can. A string of Pauli $Z$ operations creates vertex violations at its endpoints; a dual-lattice string of Pauli $X$ operations creates plaquette violations. Separating either pair costs no additional energy. Taking an electric-type endpoint around a magnetic-type endpoint multiplies the state by $-1$. These labels refer to two kinds of constraint violation, not physical electric and magnetic charges.\n\nWeak local perturbations that preserve the bulk gap generally split the ground states by an amount exponentially small in system size. Changing a nonlocal state label requires an operation extending around the system, which accounts for this suppression. Thermal errors are different: a pair of excitations can be created and then separate without a growing energy barrier. For weak local coupling to a thermal bath, the two-dimensional toric code does not become a stable passive quantum memory merely by increasing its size at fixed nonzero temperature.\n\nThis intrinsic order differs from the topology of an ordinary band insulator. Its ground-state degeneracy and mutual anyonic statistics belong to the correlated many-body state and cannot be captured by a conventional local order parameter.",
+      "sources": [
+        {
+          "title": "Kitaev (2003; preprint 1997), Fault-tolerant quantum computation by anyons",
+          "url": "https://arxiv.org/abs/quant-ph/9707021",
+          "note": "Commuting lattice constraints, topological ground-state degeneracy, and anyonic excitations."
+        },
+        {
+          "title": "Castelnovo and Chamon (2007), Entanglement and topological entropy of the toric code at finite temperature",
+          "url": "https://arxiv.org/abs/0704.3616",
+          "note": "Finite-temperature topological entropy and the order of the temperature and system-size limits."
+        },
+        {
+          "title": "Alicki, Fannes, and Horodecki (2009), On thermalization in Kitaev's 2D model",
+          "url": "https://arxiv.org/abs/0810.4584",
+          "note": "System-size-independent upper bound on relaxation time for weak local coupling to a thermal reservoir."
+        }
+      ]
+    },
+    {
+      "id": "protected-boundaries",
+      "title": "Topological bands and protected boundaries",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "topology",
+        "symmetry"
+      ],
+      "body": "An insulating bulk can constrain its boundary to carry electronic states. To distinguish this from accidental surface conduction, we need a bulk property that cannot change continuously while the relevant gap and symmetries remain intact.\n\nFor a two-dimensional noninteracting band insulator, the occupied Bloch states define a geometry over crystal momentum. Berry curvature $\\Omega_n(\\mathbf k)$ measures the geometric phase of band $n$ around an infinitesimal momentum-space loop. Its integral over the Brillouin zone gives the total Chern number:\n\n$$C=\\frac1{2\\pi}\\sum_{n\\,\\mathrm{occupied}}\\int_{\\rm BZ}\\Omega_n(\\mathbf k)\\,d^2k,\\qquad \\sigma_{xy}=C\\frac{e^2}{h}.$$\n\nThe integer $C$ cannot change under a smooth deformation that keeps occupied and empty bands separated. Here $\\sigma_{xy}$ is zero-temperature Hall conductivity, $e$ is the elementary charge, and $h$ is Planck's constant; the sign follows the chosen orientation. Haldane's model demonstrates that a nonzero $C$ is possible with zero net magnetic flux per unit cell.\n\nAcross an interface, the difference in Chern numbers fixes the net number of boundary branches moving in one direction minus those moving oppositely. This is bulk–boundary correspondence. An edge with an unpaired directed branch is chiral: static disorder has no reverse-moving partner into which that branch can scatter at the same edge. The statement constrains boundary propagation, while contacts and other channels still affect measured resistance.\n\nProtection can also rely on symmetry. A quantum spin Hall insulator has counterpropagating edge partners related by time reversal. For a single pair, time-reversal-preserving single-particle disorder cannot elastically backscatter one partner into the other. Magnetic perturbations, coupling opposite edges, and suitable interaction processes can change that conclusion. Mercury-telluride quantum wells provide experimental evidence for this boundary conduction. Unlike intrinsic topological order, this band structure requires neither fractionalized charge nor topological ground-state degeneracy on a torus.",
+      "sources": [
+        {
+          "title": "Haldane (1988), Model for a Quantum Hall Effect without Landau Levels",
+          "url": "https://doi.org/10.1103/PhysRevLett.61.2015",
+          "note": "Chern-insulating lattice model with zero net magnetic flux per unit cell."
+        },
+        {
+          "title": "Kane and Mele (2005), Z2 Topological Order and the Quantum Spin Hall Effect",
+          "url": "https://arxiv.org/abs/cond-mat/0506581",
+          "note": "Time-reversal-invariant band topology and quantum spin Hall edge states."
+        },
+        {
+          "title": "König et al. (2007), Quantum Spin Hall Insulator State in HgTe Quantum Wells",
+          "url": "https://arxiv.org/abs/0710.0582",
+          "note": "Transport evidence for quantum spin Hall boundaries in HgTe wells."
+        }
+      ]
+    }
+  ]
+}

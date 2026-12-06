@@ -1,0 +1,248 @@
+{
+  "number": 10,
+  "slug": "earth-cosmos",
+  "title": "Landscapes, planets, and spacetime",
+  "intro": "Wind changes a sand bed, flowing water reshapes a drainage basin, and clouds alter the radiation that drives atmospheric circulation. In each case, the moving material changes its own conditions of motion. Dunes, channels, storms, and climates become useful objects because they summarize that coupled evolution.\n\nConservation laws constrain what these structures can do, while transport and response laws explain which structures form. Their motion can also differ from that of their constituents: a dune migrates through the transfer of grains, and a density wave travels through an orbiting ring. We will keep track of both the physical processes and the scales on which a collective description applies.\n\nThe chapter moves from landscapes and climate to plate motion, planetary rings, and gravitational clustering. The final example changes the status of the argument. Holographic theories provide a precise setting for relating quantum information to geometry, but their application to the origin of spacetime in our universe remains open.",
+  "entries": [
+    {
+      "id": "dunes",
+      "title": "Dunes: formation and migration",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "instability",
+        "feedback",
+        "conservation"
+      ],
+      "body": "A dune migrates as wind transports sand along its exposed face and deposition and avalanches transfer material toward its sheltered side. The shape persists even though individual grains continually enter, leave, or change position. Formation of the shape requires a further mechanism: a nearly flat bed must become unstable to disturbances.\n\nA small bump changes the airflow. In the turbulent-flow regime relevant to this instability, maximum bed stress can occur upstream of the crest. If sand transport responded immediately, the resulting erosion and deposition could amplify the bump. Transport instead adjusts over a finite saturation length, the distance needed to approach its local steady value. This lag suppresses sufficiently short disturbances. Its competition with the flow response selects a range of growing wavelengths.\n\nConservation constrains the subsequent motion. In a one-dimensional section,\n\n$$(1-\\phi)\\partial_t h=-\\partial_xq,$$\n\nwhere $h$ is bed height, $\\phi$ is the pore-volume fraction, and $q$ is solid-grain volume transported per unit width per unit time. A traveling profile $h(x-ct)$ obeys\n\n$$q=c(1-\\phi)h+q_0,$$\n\nwith migration speed $c$ and background flux $q_0$. Determining the speed and shape still requires a transport law.\n\nGrain density $\\rho_s$, fluid density $\\rho_f$, and grain diameter $d$ give a drag length of order $(\\rho_s/\\rho_f)d$. Claudin and Andreotti compared its scaling with initial bedform wavelengths across air and water environments. Larger fluid density reduces this length at fixed grains. Mature dunes subsequently evolve through changing winds, sand supply, and interactions, so their final spacing need not equal the first unstable wavelength.",
+      "sources": [
+        {
+          "title": "Claudin and Andreotti (2006), A scaling law for aeolian dunes on Mars, Venus, Earth, and for subaqueous ripples",
+          "url": "https://arxiv.org/abs/cond-mat/0603656",
+          "note": "Linear instability analysis and measurements relating initial bedform wavelengths to the drag length across fluid environments."
+        },
+        {
+          "title": "Andreotti and Claudin (2013), Aeolian and subaqueous bedforms in shear flows",
+          "url": "https://doi.org/10.1098/rsta.2012.0364",
+          "note": "Review of bed–flow instability, transport saturation, and later bedform evolution."
+        }
+      ]
+    },
+    {
+      "id": "river-networks",
+      "title": "River networks and landscape evolution",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "feedback",
+        "networks",
+        "conservation"
+      ],
+      "body": "Water follows low ground, and erosion can deepen the routes it follows. Later runoff then concentrates in those channels, changing the erosion again. This feedback can organize distributed runoff into a branching drainage network that delivers water to an outlet.\n\nDrainage area $A$ is the upstream surface area whose runoff reaches a location. It often provides a proxy for discharge, the volume of water passing per unit time. Discharge and channel slope influence erosion, together with rock strength, sediment supply, vegetation, and thresholds for moving grains.\n\nA common phenomenological model balances uplift against channel incision:\n\n$$\\partial_t z=U-KA^mS^n.$$\n\nHere $z$ is elevation, $U$ is uplift rate, $S$ is positive channel slope, and $K,m,n$ are positive parameters. The term $KA^mS^n$ represents erosion rate rather than following from conservation alone. Since $S$ is dimensionless, $K$ has dimensions of length to the power $1-2m$ divided by time. For a steady channel with uniform $U$ and $K$,\n\n$$S=\\left(\\frac{U}{K}\\right)^{1/n}A^{-m/n}.$$\n\nThis relation connects a local slope to the entire contributing network through $A$. Measuring it constrains the ratio $m/n$, but does not uniquely establish an erosion law. Transient responses and sediment transport supply additional information.\n\nModels that search for networks with low total energy dissipation can reproduce statistical features of drainage geometry. Dynamical erosion models ask how such geometry develops from an initial landscape. A branching shape or area–slope relation must therefore be interpreted together with the processes and history capable of producing it.",
+      "sources": [
+        {
+          "title": "Howard (1994), A detachment-limited model of drainage basin evolution",
+          "url": "https://doi.org/10.1029/94WR00757",
+          "note": "Dynamical model coupling channel incision and hillslope evolution, with channel erosion limited by removal of material from the bed."
+        },
+        {
+          "title": "Rodríguez-Iturbe et al. (1992), Energy dissipation, runoff production, and the three-dimensional structure of river basins",
+          "url": "https://doi.org/10.1029/91WR03034",
+          "note": "Study of relations among drainage geometry, runoff, and energy dissipation."
+        }
+      ]
+    },
+    {
+      "id": "cloud-organization",
+      "title": "Convective self-aggregation",
+      "status": "Model result",
+      "mechanisms": [
+        "feedback",
+        "instability"
+      ],
+      "body": "Some atmospheric simulations develop a few moist regions with vigorous rising motion, separated by broad dry regions, even when surface conditions and imposed forcing are horizontally uniform. This spontaneous concentration of convection, the transport of heat and moisture by fluid motion, is called convective self-aggregation.\n\nSeveral coupled processes can sustain it. Mixing moist environmental air into a cloud causes less evaporation than mixing dry air, helping rising cloudy air retain buoyancy. Water vapor and clouds also affect radiative cooling. Differences in cooling drive circulation that redistributes moisture, while surface evaporation supplies water and energy. Air cooled by evaporating rain can spread outward and affect where new convection develops.\n\nAn energy budget helps separate these contributions. Let $H_i$ be the vertically integrated moist static energy of column $i$, combining thermal energy, gravitational potential energy, and the energy associated with water phase changes. For $N$ equal-area columns with horizontal mean $\\bar H$, define the variance\n\n$$V=\\frac{1}{N}\\sum_i(H_i-\\bar H)^2.$$\n\nIf its budget is written as $\\dot H_i=R_i+F_i+T_i$, with radiative, surface-flux, and transport contributions, then\n\n$$\\dot V=\\frac{2}{N}\\sum_i(H_i-\\bar H)(R_i+F_i+T_i).$$\n\nA contribution positively correlated with energy anomalies increases column contrasts; a negative correlation reduces them. The variance does not locate the moist regions or establish their spatial coherence, so it complements maps and spatial correlations.\n\nThese diagnostics, together with simulations that remove selected feedbacks, identify how organization develops. Real tropical systems also experience rotation, variable ocean temperatures, and incoming disturbances. Comparisons with more realistic simulations test which mechanisms from idealized self-aggregation remain active under those conditions.",
+      "sources": [
+        {
+          "title": "Wing et al. (2017), Convective self-aggregation in numerical simulations: a review",
+          "url": "https://doi.org/10.1007/s10712-017-9408-4",
+          "note": "Review of radiation, moisture, surface-flux, and circulation feedbacks in convective self-aggregation."
+        },
+        {
+          "title": "Holloway (2017), Convective aggregation in realistic convective-scale simulations",
+          "url": "https://doi.org/10.1002/2017MS000980",
+          "note": "Controlled changes to physical processes in realistic tropical simulations, testing connections with idealized aggregation mechanisms."
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "title": "Weather predictability and climate statistics",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "instability",
+        "coarse-graining"
+      ],
+      "body": "Atmospheric motion is driven by uneven heating and shaped by rotation, stratification, and moisture. Temperature, pressure, and velocity fields replace molecular trajectories; at larger scales, organized circulations and fronts become useful descriptions. A front is a narrow transition between different air masses, while a cyclone is a circulation around a low-pressure region.\n\nDeterministic equations do not ensure accurate long-term trajectories when initial conditions are imperfectly known. Sensitive dependence means that nearby states can separate rapidly under the same dynamics. If a small discrepancy grows as $\\delta(t)\\simeq\\delta_0e^{\\lambda t}$ with positive rate $\\lambda$, it reaches tolerance $\\Delta$ after\n\n$$t_*\\simeq\\lambda^{-1}\\ln(\\Delta/\\delta_0).$$\n\nThus improving initial accuracy by a large factor adds prediction time only logarithmically in this regime. Growth eventually saturates, and different quantities and spatial scales have different predictability.\n\nLorenz's three-variable convection model demonstrated how deterministic dynamics can have this sensitivity. Weather forecasting uses much more detailed models, constrained by observations. An ensemble runs several plausible initial states and model choices to estimate a range of outcomes. Its spread must be checked against actual errors before it can be interpreted as forecast uncertainty.\n\nUncertain trajectories can coexist with predictable statistics. We may lose the exact location of a future storm while retaining information about the distribution of conditions. Climate concerns such distributions over longer periods, including how they respond to external forcing. Predicting their changes requires a physical response model; it does not require predicting every individual weather event along the way.",
+      "sources": [
+        {
+          "title": "Lorenz (1963), Deterministic nonperiodic flow",
+          "url": "https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2",
+          "note": "Low-dimensional convection model demonstrating deterministic nonperiodic dynamics and sensitivity to initial conditions."
+        },
+        {
+          "title": "IPCC (2021), AR6 Working Group I, Chapter 4: Future global climate",
+          "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-4/",
+          "note": "Assessment of forced climate response, internal variability, and the interpretation of climate projections."
+        }
+      ]
+    },
+    {
+      "id": "climate-feedbacks",
+      "title": "Climate feedbacks and response times",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "feedback",
+        "coarse-graining",
+        "conservation"
+      ],
+      "body": "Earth loses energy by emitting infrared radiation, and warming generally increases that emission. The response also changes water vapor, clouds, snow, ice, and ocean heat uptake. A climate feedback is a change caused by the climate response that then modifies the energy balance. A forcing is the imposed perturbation whose response we are studying.\n\nFor a small temperature anomaly $T$ relative to a reference state, a one-layer energy-balance model is\n\n$$C\\frac{dT}{dt}=F-\\lambda T.$$\n\nHere $C$ is heat capacity per area in $\\mathrm{J\\,m^{-2}\\,K^{-1}}$, $F$ is imposed net energy flux in $\\mathrm{W\\,m^{-2}}$, and $\\lambda>0$ is a restoring coefficient in $\\mathrm{W\\,m^{-2}\\,K^{-1}}$. With constant $F$ and $T(0)=0$,\n\n$$T(t)=\\frac{F}{\\lambda}\\left(1-e^{-t\\lambda/C}\\right).$$\n\nThe equilibrium response $F/\\lambda$ and relaxation time $C/\\lambda$ are distinct. Two systems with the same restoring coefficient but different heat capacities reach the same final anomaly through different warming histories.\n\nIn this sign convention, an amplifying feedback reduces $\\lambda$. Increased water vapor under warming, for example, strengthens infrared absorption and opposes part of the increase in outgoing radiation. A positive feedback can therefore amplify a finite response while the total restoring coefficient remains positive.\n\nThe surface and deep ocean exchange heat and have different heat capacities, giving more than one response time. Feedback strengths also depend on the warming pattern and reference climate. The simple equation separates the roles of heat storage and restoration; quantitative estimates require a model that represents the relevant coupled processes.",
+      "sources": [
+        {
+          "title": "IPCC (2021), AR6 Working Group I, Chapter 7: The Earth’s energy budget, climate feedbacks, and climate sensitivity",
+          "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/",
+          "note": "Assessment of radiative forcing, feedbacks, and the distinction between equilibrium and transient climate response."
+        },
+        {
+          "title": "Geoffroy et al. (2013), Transient climate response in a two-layer energy-balance model, Part I",
+          "url": "https://doi.org/10.1175/JCLI-D-12-00195.1",
+          "note": "Two-layer energy-balance model calibrated to climate models, separating fast and slow response modes."
+        }
+      ]
+    },
+    {
+      "id": "ice-albedo",
+      "title": "Ice–albedo feedback and multiple equilibria",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "feedback",
+        "instability"
+      ],
+      "body": "Albedo is the fraction of incoming light reflected by a surface or planet. Replacing bright ice with darker water increases absorbed sunlight and favors further melting. The same feedback amplifies cooling when expanding ice reflects more sunlight.\n\nA simple global model makes the possibility of multiple equilibria explicit:\n\n$$C\\dot T=\\frac{S}{4}[1-\\alpha(T)]-(A+BT).$$\n\nHere $T$ is mean temperature, $C>0$ is heat capacity per area, and $S$ is sunlight flux at the planet's orbit. The factor four converts intercepted disk area to total spherical area. The effective planetary albedo $\\alpha(T)$ falls as ice is lost. Outgoing radiation is approximated by $A+BT$, with $B>0$ and an intercept $A$ consistent with the chosen temperature scale.\n\nAn equilibrium is locally stable when the derivative of the net heating is negative. Here that derivative is\n\n$$-\\frac{S}{4}\\alpha'(T)-B.$$\n\nIn the melting range, $\\alpha'(T)<0$. A sufficiently steep decline in albedo can overcome the restoring term $B$, permitting an unstable branch between stable warm and cold equilibria. Slowly varying $S$ can then produce hysteresis: the state at a given forcing depends on which stable branch the system occupied previously.\n\nMultiple equilibria differ from slow recovery. A single stable state can take a long time to recover because of heat storage; evidence for two stable states requires persistent different outcomes under the same forcing. Clouds, seasons, geography, and heat transport modify the feedback in Earth’s climate. The observed ice–albedo feedback supports the mechanism, while a particular abrupt transition requires evidence beyond this simple model.",
+      "sources": [
+        {
+          "title": "IPCC (2021), AR6 Working Group I, Chapter 7, §7.4.2.3: Surface-albedo feedback",
+          "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/",
+          "note": "Assessment of snow and ice reflectivity feedbacks and the distinction between surface and planetary albedo."
+        },
+        {
+          "title": "Budyko (1969), The effect of solar radiation variations on the climate of the Earth",
+          "url": "https://doi.org/10.1111/j.2153-3490.1969.tb00466.x",
+          "note": "Energy-balance model connecting changing ice cover with absorbed sunlight and multiple climate states."
+        }
+      ]
+    },
+    {
+      "id": "plate-tectonics",
+      "title": "Plate motion and localized deformation",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "coarse-graining",
+        "feedback",
+        "constraints"
+      ],
+      "body": "Mantle rock is solid but can deform gradually under sustained stress over geological time. This creep occurs through changes within and between mineral crystals. A material can therefore resist rapid deformation while flowing over a sufficiently long interval.\n\nEarth's lithosphere is its relatively rigid outer shell, comprising crust and uppermost mantle. It is divided into tectonic plates above the more readily deforming asthenosphere, which is also predominantly solid. Plates separate at ocean ridges, where new oceanic crust forms. At subduction zones, one plate descends beneath another into the mantle.\n\nThe collective pattern is a flow with strong spatial contrasts: broad regions move approximately coherently while deformation concentrates near their boundaries. Cold, dense sinking slabs contribute substantial driving forces, and the resulting plate motion is coupled to mantle circulation. Temperature-dependent viscosity and material strength help determine where deformation occurs.\n\nA stress-relaxation time $\\tau$ compared with an observation time $t_{\\rm obs}$ indicates whether elastic response or accumulated relaxation is more important. That comparison explains how solid rock can flow, but does not explain narrow, persistent boundaries. Models also need constitutive laws relating stress and deformation to temperature, grain structure, and damage.\n\nBercovici and Ricard showed in an idealized model how deformation and grain evolution can create weak zones that persist and accumulate into plate boundaries. This supplies one mechanism for localization and inherited weakness. Plate motion itself is well established; explaining when this regime began on Earth and why other rocky planets evolved differently requires additional geological and dynamical evidence.",
+      "sources": [
+        {
+          "title": "USGS, What is a tectonic plate?",
+          "url": "https://pubs.usgs.gov/gip/dynamic/tectonic.html",
+          "note": "Defines tectonic plates as parts of the lithosphere, including crust and uppermost mantle."
+        },
+        {
+          "title": "USGS, Are the tectonic plates floating on magma?",
+          "url": "https://www.usgs.gov/faqs/are-tectonic-plates-floating-magma",
+          "note": "Explains why plates overlie solid but deformable mantle rather than a global layer of liquid magma."
+        },
+        {
+          "title": "USGS, Understanding plate motions",
+          "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+          "note": "Describes plate boundaries, subduction, and evidence for plate motion."
+        },
+        {
+          "title": "Bercovici and Ricard (2014), Plate tectonics, damage and inheritance",
+          "url": "https://doi.org/10.1038/nature13072",
+          "note": "Model coupling deformation, grain evolution, and inherited weak zones to the formation of plate boundaries."
+        }
+      ]
+    },
+    {
+      "id": "planetary-rings",
+      "title": "Waves and wakes in planetary rings",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "collective-modes",
+        "instability",
+        "conservation"
+      ],
+      "body": "Saturn's rings are a granular disk: particles orbit the planet, collide, and attract one another while also feeling the gravity of nearby moons. Waves, gaps, and elongated concentrations describe the collective dynamics more economically than a list of individual orbits.\n\nA density wave is a modulation of particle concentration; a bending wave changes the disk's vertical displacement. A moon can excite waves near an orbital resonance, where repeated gravitational forcing matches a natural orbital response. The pattern and the particles have different motions, so following a wave does not amount to following the same group of particles.\n\nMutual gravity also forms self-gravity wakes, temporary elongated concentrations stretched by differential rotation. Neighboring orbital radii have different angular velocities, shearing the concentrations as they develop. Collisions dissipate random motion while gravity and shear continually rearrange the material. Simulations produce such structures, and observations of starlight passing through Saturn's rings constrain their geometry through viewing-angle-dependent transmission.\n\nThese patterns affect transport. Particle motion, collisions, and gravitational stresses transfer angular momentum through the ring. An effective viscosity summarizes part of this collective transport; changes in clustering can alter it without changing the particles' composition.\n\nThe distinct structures have distinct causes. Moon-driven waves are forced responses, while wakes reflect competition between local self-gravity and shear. Gaps can depend on resonant torques or embedded bodies. Resolving these mechanisms connects the visible pattern to both the forcing that produces it and the material transport it causes.",
+      "sources": [
+        {
+          "title": "Salo (1992), Gravitational wakes in Saturn’s rings",
+          "url": "https://doi.org/10.1038/359619a0",
+          "note": "Simulations showing gravitational wakes in a disk of mutually attracting, colliding particles."
+        },
+        {
+          "title": "Hedman et al. (2007), Self-gravity wake structures in Saturn’s A ring revealed by Cassini VIMS",
+          "url": "https://doi.org/10.1086/516828",
+          "note": "Cassini observations of starlight transmission constraining the geometry of self-gravity wakes."
+        },
+        {
+          "title": "NASA Cassini, Staggering structure",
+          "url": "https://science.nasa.gov/resource/staggering-structure/",
+          "note": "Cassini observation and explanation of a spiral density wave driven by Janus."
+        }
+      ]
+    },
+    {
+      "id": "gravitational-structure",
+      "title": "Gravitational instability and the cosmic web",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "instability",
+        "networks"
+      ],
+      "body": "Small density contrasts can grow under gravity as overdense regions attract additional matter. Expansion, pressure, orbital motion, and the geometry of the initial perturbations shape the result. The cosmic web is the large-scale arrangement of dense concentrations, filaments, sheets, and underdense regions traced by galaxies and other observations.\n\nA simple fluid calculation shows how gravity competes with pressure. Take reference density $\\rho_0$ and sound speed $c_s$, neglect cosmic expansion, and treat the uniform background as fixed while retaining the gravity of perturbations. A small density mode of wave number $k$ then obeys\n\n$$\\omega^2=c_s^2k^2-4\\pi G\\rho_0,$$\n\nwhere $G$ is the gravitational constant. Short wavelengths oscillate under pressure restoration. When the right side is negative, the mode has a growing solution: the Jeans instability. This idealized background construction isolates the competition without describing the expansion of the universe.\n\nCosmological models instead follow density perturbations in an expanding background. Dark matter is inferred through gravitational effects while interacting too weakly with light to be mapped like stars and gas. In the cold-dark-matter framework, its early random velocities are small enough to preserve density fluctuations on the structure-forming scales of interest. Gravity subsequently assembles bound concentrations called halos, within which galaxies can develop.\n\nSimulations such as Millennium follow this clustering from specified initial statistics and add models for luminous populations. Their comparison with observed structure tests the combined assumptions about initial conditions, matter, and galaxy formation. The resulting halos and filaments are collective objects, while the microscopic identity of dark matter remains unresolved.",
+      "sources": [
+        {
+          "title": "Springel et al. (2005), Simulating the joint evolution of quasars, galaxies and their large-scale distribution",
+          "url": "https://arxiv.org/abs/astro-ph/0504097",
+          "note": "Large-volume simulation of dark-matter clustering with models for galaxies and quasars."
+        },
+        {
+          "title": "Bertschinger (1995), Cosmological dynamics",
+          "url": "https://arxiv.org/abs/astro-ph/9503125",
+          "note": "Derivation and discussion of gravitational perturbation growth in an expanding universe."
+        }
+      ]
+    },
+    {
+      "id": "emergent-spacetime",
+      "title": "Geometry and quantum entanglement",
+      "status": "Open interpretation",
+      "mechanisms": [
+        "information",
+        "collective-modes"
+      ],
+      "body": "Most collective descriptions assume that constituents already occupy space. Holographic duality offers a setting in which an additional spatial direction and gravitational geometry can instead be related to a quantum theory formulated without them.\n\nThe best-developed examples concern the proposed equivalence between gravity in asymptotically anti-de Sitter spacetime and a conformal field theory on its boundary, abbreviated AdS/CFT. Anti-de Sitter space has constant negative spacetime curvature. A conformal field theory is invariant under transformations that preserve angles while allowing local changes of scale. The higher-dimensional gravitational region is called the bulk.\n\nIn suitable states with a semiclassical bulk, geometry has a leading classical description. For a boundary region $A$, the entanglement entropy is the von Neumann entropy of its reduced density matrix. In a static bulk described by Einstein gravity, the Ryu–Takayanagi relation gives its leading contribution as\n\n$$S(A)=\\frac{\\operatorname{Area}(\\gamma_A)}{4G_N},$$\n\nusing $\\hbar=c=k_B=1$, with bulk gravitational constant $G_N$. On a constant-time slice, $\\gamma_A$ is the least-area surface ending on the boundary of $A$ and satisfying the homology condition: together, $A$ and $\\gamma_A$ bound a bulk spatial region. Corresponding short-distance cutoffs are needed to compare the generally divergent entropy and area. Quantum corrections lie beyond this leading formula.\n\nThe relation turns a property of a quantum state into a geometric calculation. Van Raamsdonk's argument further connects changes in entanglement with changes in the connectivity of a semiclassical bulk. These are specific theoretical relations, requiring appropriate quantum states and limits; generic entanglement does not ensure a smooth geometry. They give concrete content to spacetime emergence within holographic theories, while their application to our observed universe remains an open question.",
+      "sources": [
+        {
+          "title": "Ryu and Takayanagi (2006), Holographic derivation of entanglement entropy from AdS/CFT",
+          "url": "https://arxiv.org/abs/hep-th/0603001",
+          "note": "Area–entropy proposal and checks within AdS/CFT at leading classical gravitational order."
+        },
+        {
+          "title": "Van Raamsdonk (2010), Building up spacetime with quantum entanglement",
+          "url": "https://arxiv.org/abs/1005.3035",
+          "note": "Argument relating entanglement changes to the connectivity of semiclassical bulk geometry."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "number": 1,
+  "slug": "bulk",
+  "title": "From particles to bulk behavior",
+  "intro": "A glass of water has temperature, pressure, viscosity, and surface tension. These properties describe distributions and responses of molecules, rather than attributes of an isolated molecule. Their usefulness depends on averaging over enough microscopic motion while retaining the quantities that control the experiment.\n\nTemperature and entropy describe energy exchange and the statistical weight of macroscopic states. Pressure, diffusion, sound, and viscosity follow the transport of conserved quantities. Elasticity and surface tension describe the cost of deformation, while screening shows how the surrounding material modifies a perturbing field. Hydrodynamics combines these ideas: it retains slowly varying fields, constrains their evolution by conservation, and represents faster processes through an equation of state and transport coefficients. This change of description can be effective far from any phase transition.",
+  "entries": [
+    {
+      "id": "temperature",
+      "title": "Temperature and thermal equilibrium",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "coarse-graining",
+        "conservation"
+      ],
+      "body": "A gas thermometer and a metal thermometer have different microscopic degrees of freedom, yet they agree after equilibrating with the same bath. Their agreement follows from the quantity that energy exchange equalizes. It need not imply equal energies per particle: rotations, vibrations, interactions, and quantum level spacings all affect how a body stores energy.\n\nConsider two weakly coupled bodies with fixed combined energy $E$. Let $\\Omega_A(E_A)$ count states in a narrow energy interval compatible with the other constraints on $A$, and write $S_A=k_B\\ln\\Omega_A$, where $k_B$ is Boltzmann's constant. Neglecting the interaction energy, the combined state count is proportional to $\\Omega_A(E_A)\\Omega_B(E-E_A)$. At a stable maximum,\n\n$$\\frac{\\partial S_A}{\\partial E_A}=\\frac{\\partial S_B}{\\partial E_B},\\qquad \\frac1T=\\left(\\frac{\\partial S}{\\partial E}\\right)_{V,N}.$$\n\nVolume $V$ and particle number $N$ are held fixed in the derivative. Reciprocal temperature is the entropy slope. For macroscopic bodies with ordinary stable thermodynamics, the state count is sharply concentrated near this maximum, making temperature reproducible despite microscopic fluctuations.\n\nFor a small system in a much larger bath, expanding the bath entropy gives $S_B(E-E_i)\\simeq S_B(E)-E_i/T$. Its number of compatible bath states is therefore proportional to $e^{-E_i/(k_BT)}$, the Boltzmann weight of system state $i$. The same temperature governs a gas's velocity distribution and a spin's level populations because both exchange energy with the bath. A thermometer measures a property calibrated against this parameter.\n\nThis reasoning requires equilibration of the relevant degrees of freedom. In a driven material, electrons and lattice vibrations may exchange energy slowly enough to have different effective temperatures. A single reading then characterizes only the degrees of freedom to which the instrument responds.",
+      "sources": [
+        {
+          "title": "Tong, Statistical Physics, §1.2.2 and §1.3",
+          "url": "https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html",
+          "note": "Entropy maximization, thermal equilibrium, and the canonical distribution."
+        }
+      ]
+    },
+    {
+      "id": "pressure",
+      "title": "Pressure as momentum transfer",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "coarse-graining",
+        "conservation"
+      ],
+      "body": "A piston receives separate molecular impacts but feels a nearly steady force. In the local rest frame of an equilibrium fluid, pressure is the normal momentum transferred per unit area and time, averaged over scales large compared with individual collisions. A moving fluid also carries momentum through a surface by bulk advection; this contribution must be separated from pressure.\n\nTake $N$ noninteracting particles of mass $m$ in a rectangular box of volume $V$. A particle with normal velocity $v_x$ transfers $2m|v_x|$ when it reflects from a wall. It returns after $2L_x/|v_x|$, where $L_x$ is the box length. Summing the average force and dividing by wall area gives\n\n$$p=\\frac{Nm}{V}\\langle v_x^2\\rangle=\\frac{Nm}{3V}\\langle v^2\\rangle.$$\n\nThe second equality assumes an isotropic velocity distribution. Classical thermal equilibrium gives $m\\langle v^2\\rangle=3k_BT$, hence $pV=Nk_BT$. Number density and temperature determine the average momentum flux, although the sequence of impacts remains irregular.\n\nThe same accounting applies across an imaginary plane inside the gas: particles crossing it exchange momentum between neighboring regions. Interparticle forces also transmit momentum across such a plane. They contribute substantially in a dense liquid, where the ideal-gas formula no longer applies. In equilibrium, the mechanical pressure agrees with $p=-(\\partial F/\\partial V)_{T,N}$, where the Helmholtz free energy $F=E-TS$ gives the reversible work of changing volume at fixed temperature.\n\nA scalar pressure describes isotropic normal stress. A sheared fluid or a solid generally requires a stress tensor, whose component $\\sigma_{ij}$ is the force in direction $i$ per area across a surface normal to direction $j$. Small sensors also resolve fluctuations hidden by macroscopic averaging. Thus the familiar pressure of a gas is a particularly simple form of the more general transport of momentum.",
+      "sources": [
+        {
+          "title": "Feynman, Leighton and Sands, The Feynman Lectures on Physics, I §39–2",
+          "url": "https://www.feynmanlectures.caltech.edu/I_39.html",
+          "note": "Molecular momentum transfer and the ideal-gas equation of state."
+        }
+      ]
+    },
+    {
+      "id": "entropy",
+      "title": "Entropy and the direction of relaxation",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "coarse-graining",
+        "constraints"
+      ],
+      "body": "Remove a partition confining a gas to half a box. The gas spreads, although reversing all particle momenta would reverse the microscopic trajectory. The statistical explanation concerns how much phase space corresponds to each macroscopic description and how the gas was prepared.\n\nA macrostate specifies quantities such as particle counts in spatial cells. A classical microstate specifies all positions and momenta. Boltzmann entropy is $S_B=k_B\\ln\\Omega$, where $\\Omega$ is the phase-space volume compatible with a macrostate, measured in fixed microscopic units. For an ideal gas expanding freely into twice its initial volume, the available positional volume gains a factor $2^N$, so\n\n$$\\Delta S_B=Nk_B\\ln 2.$$\n\nAt equilibrium, independently distributed particle positions put all $N$ particles in the original half with probability $2^{-N}$. This explains why that macrostate is rarely observed; the relaxation time still depends on the dynamics.\n\nThe Boltzmann entropy of a macrostate must be distinguished from the fine-grained Gibbs entropy of a distribution. For probability density $\\rho$ on phase space with volume element $d\\Gamma$, Hamiltonian evolution preserves $-k_B\\int\\rho\\ln\\rho\\,d\\Gamma$, with a fixed reference measure understood. The distribution develops fine structure and correlations that a macroscopic density measurement does not resolve. For an isolated quantum system, unitary evolution similarly preserves the full-state von Neumann entropy, while a subsystem's entropy can grow through entanglement.\n\nOrdinary relaxation starts from an unusually small region of phase space and evolves toward macrostates occupying much more of it. This argument needs dynamics that actually explores the relevant regions: conserved quantities and restricted motion can prevent equilibration. Reversing an expansion would require preparing the detailed position–momentum correlations generated during its history. Matching the total energy and density alone would not reproduce that exceptional preparation.",
+      "sources": [
+        {
+          "title": "Tong, Statistical Physics, §1.2.1 and §1.3.3",
+          "url": "https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html",
+          "note": "Boltzmann and Gibbs entropy and their different statistical meanings."
+        }
+      ]
+    },
+    {
+      "id": "diffusion",
+      "title": "Diffusion from random motion",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "coarse-graining",
+        "conservation"
+      ],
+      "body": "A dye spot spreads because more molecules cross from a concentrated region into a dilute one than cross back. Individual molecules need no directional bias. A simple model makes the resulting law explicit: a walker takes independent steps $+a$ or $-a$ every time interval $\\tau$, each with probability $1/2$.\n\nThe position distribution obeys a discrete update that averages its two neighboring values. Expanding for variation over distances much larger than $a$ and times much longer than $\\tau$ gives\n\n$$\\partial_tP=D\\partial_x^2P,\\qquad D=\\frac{a^2}{2\\tau},\\qquad \\langle x^2\\rangle=2Dt.$$\n\nHere the walker starts at the origin, $P(x,t)$ is its probability density, and $D$ has units of area per time. A localized initial distribution approaches a Gaussian whose width grows as $\\sqrt{t}$. Transport across twice the distance therefore takes roughly four times as long.\n\nFor many particles, conservation gives $\\partial_tc+\\nabla\\cdot\\mathbf j=0$, where $c$ is number concentration and $\\mathbf j$ is particle flux. Fick's constitutive law, $\\mathbf j=-D\\nabla c$, closes this equation and reproduces diffusion for constant $D$. In an interacting mixture, the more general driving quantity is chemical potential, the free-energy change per added particle. Its gradient need not point along the concentration gradient.\n\nOrdinary diffusion requires microscopic memory to decay sufficiently quickly. Before velocity correlations decay, motion can be ballistic, with mean squared displacement proportional to $t^2$. Persistent correlations or broad waiting-time distributions can instead produce anomalous diffusion, for which that displacement is not proportional to time. Flow and reactions add further transport and source terms. An observed slow expansion should therefore be tested over a range of times before assigning it a small constant diffusivity.",
+      "sources": [
+        {
+          "title": "Feynman, Leighton and Sands, The Feynman Lectures on Physics, I Ch. 43",
+          "url": "https://www.feynmanlectures.caltech.edu/I_43.html",
+          "note": "Diffusion as molecular transport down a concentration gradient."
+        },
+        {
+          "title": "Feynman, Leighton and Sands, The Feynman Lectures on Physics, I §41–4",
+          "url": "https://www.feynmanlectures.caltech.edu/I_41.html",
+          "note": "Independent random walks and mean squared displacement."
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "title": "Sound as a collective density wave",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "collective-modes",
+        "conservation"
+      ],
+      "body": "A spoken word crosses a room without carrying the speaker's air along with it. The propagating disturbance consists of local compression and velocity changes. A pressure excess accelerates adjacent fluid, whose motion creates the next compression.\n\nWrite density and pressure as $\\rho_0+\\delta\\rho$ and $p_0+\\delta p$ about uniform equilibrium, and let $\\mathbf v$ be the small mean velocity. To first order, mass and momentum conservation give\n\n$$\\partial_t\\delta\\rho+\\rho_0\\nabla\\cdot\\mathbf v=0,\\qquad \\rho_0\\partial_t\\mathbf v=-\\nabla\\delta p.$$\n\nWhen heat transfer between neighboring compressed and expanded regions is negligible within a cycle, the response is approximately adiabatic. The equation of state then gives $\\delta p=c_s^2\\delta\\rho$, with $c_s^2=(\\partial p/\\partial\\rho)_s$ and $s$ the entropy per unit mass. Combining the equations yields $\\partial_t^2\\delta\\rho=c_s^2\\nabla^2\\delta\\rho$.\n\nFor an ideal gas, $c_s^2=\\gamma p_0/\\rho_0$, where $\\gamma=C_p/C_V$ is the heat-capacity ratio. More generally, sound speed compares the stiffness against compression with the inertia of the fluid. A dense material can transmit sound rapidly if it is correspondingly difficult to compress. The wave's wavelength describes the coordinated density pattern, not the distance traveled by an individual molecule.\n\nLocal equilibrium must be established faster than the oscillation, and a wavelength must be large compared with microscopic transport lengths. Viscosity and heat conduction then give small attenuation corrections. Large amplitudes change the local propagation speed and can steepen a wave into a shock. These corrections connect the ideal wave equation to the same momentum and energy transport processes that underlie diffusion and viscosity.",
+      "sources": [
+        {
+          "title": "Feynman, Leighton and Sands, The Feynman Lectures on Physics, I Ch. 47",
+          "url": "https://www.feynmanlectures.caltech.edu/I_47.html",
+          "note": "Acoustic wave equation and the adiabatic sound speed."
+        }
+      ]
+    },
+    {
+      "id": "viscosity",
+      "title": "Viscosity and the diffusion of momentum",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "coarse-graining",
+        "conservation"
+      ],
+      "body": "Moving one plate past another with fluid between them requires a force even when the plates never touch. Faster fluid layers transfer momentum to slower neighbors. For a Newtonian fluid, the resulting viscous stress is linear in the local rate of deformation.\n\nIn simple shear,\n\n$$\\sigma_{xy}=\\eta\\,\\partial_yv_x.$$\n\nHere $v_x$ is velocity along the plates, $y$ measures distance across the gap, and $\\sigma_{xy}$ is tangential stress across a surface normal to $y$. The dynamic shear viscosity $\\eta$ has units of pascal seconds. Steady flow between plates of area $A$, separation $h$, and relative speed $U$, with no slip at either plate and no imposed pressure gradient, has a linear velocity profile and requires force $F=\\eta AU/h$.\n\nIn a dilute gas, molecules transport momentum between collisions, giving the estimate $\\eta\\sim\\rho v_{\\rm th}\\ell$. Here $\\rho$ is mass density, $v_{\\rm th}$ a thermal speed, and $\\ell$ the mean free path. Increasing density shortens $\\ell$, approximately compensating for the larger number of momentum carriers. In a dense liquid, intermolecular forces and structural rearrangements dominate the relaxation instead. Different microscopic mechanisms can therefore produce the same leading stress law.\n\nIn this shear flow, the work becomes heat at rate $\\eta(\\partial_yv_x)^2$ per volume. Momentum disturbances spread with kinematic viscosity $\\nu=\\eta/\\rho$, which has the same dimensions as a diffusion coefficient. A polymer solution may retain stress after the motion stops because stretched molecules relax slowly. Such memory requires a time-dependent constitutive relation; a constant viscosity is adequate only when those internal relaxations are fast compared with the experiment.",
+      "sources": [
+        {
+          "title": "Feynman, Leighton and Sands, The Feynman Lectures on Physics, II §41–1 and §41–2",
+          "url": "https://www.feynmanlectures.caltech.edu/II_41.html",
+          "note": "Shear viscosity and the viscous stress tensor."
+        },
+        {
+          "title": "Feynman, Leighton and Sands, The Feynman Lectures on Physics, I Ch. 43",
+          "url": "https://www.feynmanlectures.caltech.edu/I_43.html",
+          "note": "Kinetic estimates for molecular momentum transport."
+        }
+      ]
+    },
+    {
+      "id": "elasticity",
+      "title": "Elasticity and persistent constraints",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "constraints",
+        "collective-modes"
+      ],
+      "body": "A metal rod returns nearly to its initial length after a small pull because deforming its collective atomic arrangement raises the free energy. Its atoms continue to vibrate throughout. Elasticity describes displacements relative to a stable reference configuration, on time scales over which irreversible rearrangements are negligible.\n\nLet $\\mathbf u(\\mathbf r)$ be the displacement of material initially at $\\mathbf r$. The small-strain tensor $\\epsilon_{ij}=(\\partial_i u_j+\\partial_j u_i)/2$ measures changes of lengths and angles while removing infinitesimal rigid rotations. Expanding about an unstressed configuration gives\n\n$$F-F_0=\\frac12\\int C_{ijkl}\\epsilon_{ij}\\epsilon_{kl}\\,dV,\\qquad \\sigma_{ij}=C_{ijkl}\\epsilon_{kl}.$$\n\nRepeated indices are summed. The elastic stiffness tensor $C_{ijkl}$ relates strain to stress; $\\sigma_{ij}$ is force in direction $i$ per area across a surface normal to $j$. A linear stress law follows from a quadratic expansion of free energy, even when the underlying atomic forces are nonlinear.\n\nFor an isotropic solid, two moduli suffice: the bulk modulus penalizes volume change and the shear modulus penalizes distortion at fixed volume. Crystal symmetry generally permits additional independent coefficients. These coefficients include thermal effects as well as bond energetics. In rubber, stretching a polymer network reduces the number of accessible chain configurations, so much of the restoring force is entropic.\n\nAn ordinary liquid continually rearranges under sustained shear; a solid retains a restoring stress on the measurement time scale. A material may therefore respond elastically during a rapid pull but flow under a slow load. Glasses achieve finite-time rigidity without periodic atomic order, while defects and bond rearrangements allow permanent deformation at larger loads. The elastic field remains useful as long as its reference configuration persists through the experiment.",
+      "sources": [
+        {
+          "title": "Feynman, Leighton and Sands, The Feynman Lectures on Physics, II Ch. 39",
+          "url": "https://www.feynmanlectures.caltech.edu/II_39.html",
+          "note": "Elastic stiffness, strain energy, and the limits of linear elasticity."
+        },
+        {
+          "title": "MIT, Electronic and Mechanical Properties of Materials, Elasticity lectures",
+          "url": "https://ocw.mit.edu/courses/3-225-electronic-and-mechanical-properties-of-materials-fall-2007/ebe5b2b88cb75a01b5088a05865e4476_elasticity.pdf",
+          "note": "Bonding and entropic contributions to elastic response."
+        }
+      ]
+    },
+    {
+      "id": "surface-tension",
+      "title": "Surface tension and curved interfaces",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "coarse-graining",
+        "constraints"
+      ],
+      "body": "A small free drop tends to become spherical because creating liquid–vapor interface costs free energy. Surface molecules have different surroundings from molecules in the interior. The resulting surface tension $\\gamma$ is the reversible free-energy cost per added area under specified thermodynamic conditions.\n\nFor a clean interface with approximately constant $\\gamma$, its free-energy contribution is $F_s=\\gamma A$. A spherical drop of radius $R$ has $dA=8\\pi R\\,dR$ and $dV=4\\pi R^2\\,dR$. Balancing surface work against the pressure difference gives\n\n$$\\Delta p\\,dV=\\gamma\\,dA,\\qquad \\Delta p=\\frac{2\\gamma}{R}.$$\n\nThis Young–Laplace relation says that the interior pressure is higher, with a greater jump for a smaller drop. It applies to one spherical interface; a thin soap bubble has two. At a general smooth interface, the pressure jump is $\\gamma$ times the sum of its two principal curvatures, with signs fixed by the chosen normal.\n\nAt fixed volume, a sphere minimizes surface area. Gravity becomes competitive over the capillary length $\\ell_c=\\sqrt{\\gamma/(\\Delta\\rho g)}$, where $\\Delta\\rho$ is the density difference between phases and $g$ gravitational acceleration. Small drops are therefore rounded, while larger ones can be strongly deformed by gravity. On a solid substrate, the free energies of the solid–liquid and solid–vapor interfaces also determine the equilibrium contact angle.\n\nSurface tension includes both energetic and entropic effects. Molecules that accumulate at an interface can alter it; spatial gradients of $\\gamma$ exert tangential stresses and drive flow. The treatment of an interface as a sharp surface with a constant coefficient becomes inaccurate when the drop radius approaches the molecular interfacial thickness.",
+      "sources": [
+        {
+          "title": "MIT, Advanced Fluid Dynamics, Section 11: Surface Tension",
+          "url": "https://web.mit.edu/2.25/www/225_sect_11.html",
+          "note": "Surface free energy, capillary forces, and wetting."
+        },
+        {
+          "title": "Bush, Interfacial Phenomena, Lecture 3: Fluid Statics",
+          "url": "https://www.mit.edu/course/1/1.63/OldFiles/www/Lec-notes/Surfacetension/Lecture3.pdf",
+          "note": "Curvature–pressure balance and the capillary length."
+        }
+      ]
+    },
+    {
+      "id": "screening",
+      "title": "Screening by mobile charges",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "feedback",
+        "collective-modes"
+      ],
+      "body": "A charge in an electrolyte attracts opposite ions and repels ions of the same sign. Their redistribution weakens its field at large distances. The measured potential therefore belongs to the inserted charge together with the response of the medium.\n\nConsider ions of charges $+q$ and $-q$, each with bulk number density $n_0$, in a solvent of permittivity $\\varepsilon$. At temperature $T$, dilute-ion Boltzmann distributions give $n_\\pm=n_0\\exp(\\mp q\\phi/k_BT)$ in potential $\\phi$. For $|q\\phi|\\ll k_BT$, the induced charge density is $q(n_+-n_-)\\simeq-2n_0q^2\\phi/(k_BT)$. Outside the inserted charge, Poisson's equation becomes\n\n$$\\nabla^2\\phi=\\frac{\\phi}{\\lambda_D^2},\\qquad \\lambda_D=\\sqrt{\\frac{\\varepsilon k_BT}{2n_0q^2}}.$$\n\nThe Debye length $\\lambda_D$ measures the screening distance. In three dimensions, linear response to a point charge $Q$ gives $\\phi(r)=Qe^{-r/\\lambda_D}/(4\\pi\\varepsilon r)$. At fixed permittivity and density, higher temperature weakens the ionic concentration around the source and lengthens the screening distance. More mobile ions shorten it.\n\nThe calculation is self-consistent: the potential changes the ion distribution, and the redistributed ions contribute to that same potential. Using the bare charge's potential throughout would miss this feedback. In the infinite-medium solution, the integrated induced charge compensates $Q$; finite systems must also satisfy their boundary and total-charge constraints.\n\nFor a point source, linearization necessarily fails sufficiently close to the origin. The exponential expression describes the weak-field region; a nonlinear core can change its amplitude. Finite ion sizes and strong ionic correlations can further invalidate the dilute mean-field treatment. Metals screen through quantum electronic occupations and may have oscillatory responses, so screening in general need not have the Debye form.",
+      "sources": [
+        {
+          "title": "Hutchinson, Introduction to Plasma Physics I, §1.2.3: Debye Shielding",
+          "url": "https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/0d55dc0f7c1c80046ebc862df0e8b314_chap1.pdf",
+          "note": "Debye shielding in dilute plasma; the two-mobile-species coefficient is derived here."
+        }
+      ]
+    },
+    {
+      "id": "hydrodynamics",
+      "title": "Hydrodynamics from slow conserved fields",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "conservation",
+        "coarse-graining"
+      ],
+      "body": "Density, velocity, and temperature can predict large-scale fluid motion without specifying molecular coordinates. Conservation explains why these fields remain important: a conserved quantity leaves a region through its boundary, so a fluctuation spread over a long distance generally relaxes slowly.\n\nFor a one-component fluid, mass, momentum, and energy provide the basic fields. Local equilibrium assumes that microscopic degrees of freedom relax within a region much smaller than the scale of macroscopic variation. An equilibrium equation of state then relates local pressure, density, and temperature. With mass density $\\rho$ and local mean velocity $\\mathbf v$, mass conservation is $\\partial_t\\rho+\\nabla\\cdot(\\rho\\mathbf v)=0$.\n\nFor an incompressible Newtonian fluid with constant mass density $\\rho$ and shear viscosity $\\eta$, momentum balance becomes\n\n$$\\rho\\big[\\partial_t\\mathbf v+(\\mathbf v\\cdot\\nabla)\\mathbf v\\big]=-\\nabla p+\\eta\\nabla^2\\mathbf v+\\mathbf f,\\qquad \\nabla\\cdot\\mathbf v=0.$$\n\nHere $\\mathbf f$ is force per volume. The advective term $(\\mathbf v\\cdot\\nabla)\\mathbf v$ accounts for acceleration as fluid moves into a region of different velocity. The viscous term follows from the constitutive relation between stress and velocity gradients. Conservation fixes the balance equation; it does not fix the numerical viscosity. In the incompressible problem, pressure also enforces the constraint $\\nabla\\cdot\\mathbf v=0$.\n\nThe same equations describe chemically different liquids once their coefficients and boundary conditions are supplied. Molecular confinement or driving faster than local relaxation can remove the required separation of scales. Slowly relaxing composition or orientation must be added as extra fields in mixtures or liquid crystals. Even with few fields, nonlinear advection can generate complex vortices and turbulence. The reduction is in the information needed to specify the dynamics, not necessarily in the difficulty of solving it.",
+      "sources": [
+        {
+          "title": "Feynman, Leighton and Sands, The Feynman Lectures on Physics, II Ch. 40",
+          "url": "https://www.feynmanlectures.caltech.edu/II_40.html",
+          "note": "Continuity, material acceleration, and incompressible flow."
+        },
+        {
+          "title": "Feynman, Leighton and Sands, The Feynman Lectures on Physics, II §41–2",
+          "url": "https://www.feynmanlectures.caltech.edu/II_41.html",
+          "note": "Viscous stress and the Newtonian momentum equation."
+        }
+      ]
+    }
+  ]
+}

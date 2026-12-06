@@ -1,0 +1,215 @@
+{
+  "number": 9,
+  "slug": "computation",
+  "title": "Networks, computation, and learning",
+  "intro": "Connectivity changes what a system can do. A collection of isolated channels cannot transmit material across a barrier, but a spanning path can. Similarly, individually unreliable symbols can store a reliable message when constraints make errors detectable and correctable. These examples connect collective structure to a definite capability.\n\nThe first entries examine how connections form and how disturbances spread. The next group concerns designed systems: local protocols produce agreement, error correction protects information, and distributed algorithms restore a global condition after faults. Their assumptions are part of the explanation because changing the allowed failures or update rules can change the result.\n\nLearning introduces a further distinction. Training can develop internal variables useful for a task without specifying them individually. Yet a sudden rise in a task score need not indicate a sudden internal reorganization. We will separate the learned computation, the dynamics that produce it, and the measurement used to judge its success.",
+  "entries": [
+    {
+      "id": "percolation",
+      "title": "Percolation and long-range connectivity",
+      "status": "Model result",
+      "mechanisms": [
+        "networks",
+        "disorder"
+      ],
+      "body": "Opening one channel in a porous barrier makes a local change. Opening enough channels can create a path across the entire barrier. Percolation studies this global connectivity using a network of nodes joined by edges. In bond percolation, each edge is independently present with probability $p$; in site percolation, nodes are randomly made available. A cluster consists of nodes connected by available paths.\n\nOn suitable infinite networks, an infinite cluster has positive probability above a threshold $p_c$. A finite sample instead has a probability of spanning from one side to another, with a crossover that sharpens as the sample grows. The threshold depends on the network geometry and on what is removed; it is not a fixed fraction common to all materials.\n\nAn infinite regular tree, with $z>2$ edges at each node, gives a simple derivation. After arriving along an open edge, we can continue along $z-1$ unused edges, each open with probability $p$. The mean number of continuations is $p(z-1)$. The associated branching process can survive indefinitely when this exceeds one, giving\n\n$$p_c=\\frac{1}{z-1}.$$\n\nLoops change the calculation because different paths can lead to already visited nodes.\n\nConnectivity is only the first requirement for transport. A narrow connection may carry little current or water even when it completes a spanning path. Crossing probabilities and cluster sizes describe reachability; conductances, flow laws, and bottlenecks are also needed to predict a transport rate. The collective property is the existence of a connected route, which cannot be assigned to any one of its links.",
+      "sources": [
+        {
+          "title": "Broadbent and Hammersley (1957), Percolation processes. I. Crystals and mazes",
+          "url": "https://doi.org/10.1017/S0305004100032680",
+          "note": "Formulation of random connectivity through a porous medium; the regular-tree threshold in the text follows from an elementary branching calculation."
+        },
+        {
+          "title": "Bollobás and Riordan (2006), Percolation",
+          "url": "https://www.cambridge.org/core/books/abs/percolation/preface/35FA76DA88948FF71F34482AE513B37B",
+          "note": "Mathematical treatment of percolation thresholds and connectivity, distinguishing proved results from conjectures."
+        }
+      ]
+    },
+    {
+      "id": "network-hubs",
+      "title": "Network hubs",
+      "status": "Model result",
+      "mechanisms": [
+        "networks",
+        "feedback"
+      ],
+      "body": "A node's degree is the number of edges attached to it. A hub has unusually high degree relative to other nodes. Such unequal connectivity can arise during growth if existing connections make a node more likely to acquire new ones.\n\nThe Barabási–Albert model implements this preferential attachment: every new node contributes $m$ edges, choosing existing nodes with probability proportional to their degrees. After $t$ additions, the total degree is approximately $2mt$. A continuum approximation for node $i$ gives\n\n$$\\frac{dk_i}{dt}\\simeq\\frac{k_i}{2t},\\qquad k_i(t)\\simeq m\\left(\\frac{t}{t_i}\\right)^{1/2},$$\n\nwhere $t_i$ is its arrival time. Older nodes have had more opportunity to acquire edges. Because arrival times are approximately uniform, the fraction with degree at least $k$ scales as $k^{-2}$; differentiation gives the degree-distribution tail $P(k)\\propto k^{-3}$.\n\nThe exponent depends on the mechanism. Linear attachment preference, continuing growth, and unrestricted degree enter this derivation. Aging, capacity limits, deletion, or differences in a node's attractiveness can alter the result.\n\nA power-law degree distribution is commonly called scale free; simply having hubs is a weaker statement. Broido and Clauset's statistical analysis of empirical networks found limited support for strong scale-free claims under their tests, with other broad distributions often fitting well. Even a convincing power law does not identify its cause. Time-resolved observations of new attachments help distinguish reinforcement by existing degree from differences in age, capacity, or attractiveness.",
+      "sources": [
+        {
+          "title": "Barabási and Albert (1999), Emergence of scaling in random networks",
+          "url": "https://arxiv.org/abs/cond-mat/9910332",
+          "note": "Growing-network model yielding a power-law degree tail through linear preferential attachment."
+        },
+        {
+          "title": "Broido and Clauset (2019), Scale-free networks are rare",
+          "url": "https://www.nature.com/articles/s41467-019-08746-5",
+          "note": "Statistical tests of empirical degree distributions, including comparisons of power-law and alternative fits."
+        }
+      ]
+    },
+    {
+      "id": "cascading-failures",
+      "title": "Cascading failures",
+      "status": "Model result",
+      "mechanisms": [
+        "networks",
+        "feedback",
+        "instability"
+      ],
+      "body": "One component's failure can change the conditions faced by others. A damaged power line may redistribute load, while a lost supplier may remove a necessary input. A cascade occurs when those changes trigger further failures. The connection diagram alone cannot predict the outcome without a rule for transmitting the disturbance.\n\nA binary threshold model isolates one mechanism. Each node is active or inactive and has threshold $\\phi_i$. It becomes active when the fraction of active neighbors reaches that threshold, and remains active during the modeled event. If “active” means failed, a small seed can trigger successive failures. Watts showed that random networks have parameter regimes in which such seeds can affect a fraction of the system that remains finite as its size grows.\n\nMore connections have competing effects. They can join vulnerable regions, allowing activation to spread farther. But a node of degree $k$ receives a fraction $1/k$ of active neighbors from one failed neighbor. Increasing $k$ can therefore make it harder for that single neighbor to cross a fixed fractional threshold. A model based on absolute load would respond differently.\n\nTo connect the model to an infrastructure failure, we need measurements of what changes after the initiating event: load, available inputs, or another relevant quantity. Repair, protective shutdowns, and delayed responses can interrupt or redirect the sequence. The size and timing of a cascade arise jointly from the connections, the local thresholds, and the dynamics through which one failure affects the next.",
+      "sources": [
+        {
+          "title": "Watts (2002), A simple model of global cascades on random networks",
+          "url": "https://doi.org/10.1073/pnas.082090499",
+          "note": "Binary threshold model showing parameter regimes where a small seed can trigger a macroscopic cascade."
+        }
+      ]
+    },
+    {
+      "id": "distributed-consensus",
+      "title": "Distributed consensus",
+      "status": "Model result",
+      "mechanisms": [
+        "information",
+        "constraints",
+        "networks"
+      ],
+      "body": "Several computers holding copies of a record must agree on its next update despite delayed messages and possible failures. Distributed consensus requires agreement among participants that have not failed, a validity condition tying the decision to proposed inputs, and eventual termination under specified conditions.\n\nReplication creates different local views. If three computers simply accept the first proposal they receive, different message orders can produce different decisions. Waiting for further messages may resolve the disagreement, but an unanswered message poses a problem: without timing bounds, a computer cannot distinguish a failed participant from a slow one.\n\nFischer, Lynch, and Paterson made this obstacle precise. In a fully asynchronous message-passing system, with no upper bound on message delays or relative process speeds, a deterministic consensus protocol cannot guarantee termination in every admissible execution when even one process may crash. A crash means the process stops taking steps. The impossibility holds even with reliable communication; it concerns the absence of timing information, rather than arbitrary message loss.\n\nA Byzantine fault permits more than a crash: a participant can send conflicting or otherwise arbitrary messages. Agreement then depends on further assumptions, including whether messages can be authenticated. Fault thresholds from these different models cannot be interchanged.\n\nPractical protocols gain progress through additional assumptions or resources, such as eventual timing bounds or randomization. Their guarantees must distinguish preventing conflicting decisions from ensuring that a decision eventually occurs. The collective capability is a common decision assembled from partial local histories, and the information available in those histories determines which guarantees are possible.",
+      "sources": [
+        {
+          "title": "Fischer, Lynch, and Paterson (1985), Impossibility of distributed consensus with one faulty process",
+          "url": "https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf",
+          "note": "Impossibility of guaranteed deterministic consensus termination under full asynchrony with even one possible crash."
+        },
+        {
+          "title": "Lamport, Shostak, and Pease (1982), The Byzantine Generals Problem",
+          "url": "https://lamport.azurewebsites.net/pubs/byz.pdf",
+          "note": "Agreement with arbitrary faulty behavior under specified communication and authentication assumptions."
+        }
+      ]
+    },
+    {
+      "id": "error-correction",
+      "title": "Error correction through redundancy",
+      "status": "Model result",
+      "mechanisms": [
+        "information",
+        "constraints"
+      ],
+      "body": "A code represents a message using more physical symbols than independent information symbols. The extra symbols impose constraints that help a decoder infer the intended message after transmission errors. Reliability belongs to the encoded message and decoding procedure together.\n\nFor example, encode zero as 000 and one as 111. Majority decoding corrects any single bit flip. With independent flip probability $p$, decoding fails only if at least two bits flip:\n\n$$P_{\\mathrm{error}}=3p^2(1-p)+p^3.$$\n\nThis is smaller than $p$ for $0<p<1/2$, at the cost of sending three bits per information bit. Correlated noise can defeat the gain: a disturbance that flips all three together changes one valid codeword directly into the other.\n\nHamming distance counts the positions where two strings differ. Correcting up to $t$ arbitrary bit errors requires minimum distance at least $2t+1$ between distinct codewords. Their radius-$t$ error neighborhoods then do not overlap, so a received string within that distance has a unique interpretation.\n\nHamming's codes use parity checks, constraints on whether selected sums of bits are even or odd, to identify error locations more efficiently than simple repetition. Information about a damaged symbol is distributed across relationships among symbols. The useful collective structure is therefore a set of distinguishable allowed states, together with a method for finding the intended state after damage. Evaluating its reliability requires the actual error distribution and decoding performance, including correlated errors that the code may not correct.",
+      "sources": [
+        {
+          "title": "Hamming (1950), Error Detecting and Error Correcting Codes",
+          "url": "https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf",
+          "note": "Binary codes that use parity constraints to detect and correct errors; the repetition-code probability is derived separately in the text."
+        }
+      ]
+    },
+    {
+      "id": "cellular-computation",
+      "title": "Cellular automata and computation",
+      "status": "Model result",
+      "mechanisms": [
+        "information",
+        "collective-modes",
+        "constraints"
+      ],
+      "body": "A cellular automaton is an array of finite-state cells that update by a specified local rule. In a one-dimensional binary example, every cell is zero or one and updates simultaneously using its own state and those of its two neighbors.\n\nRule 110 maps the neighborhoods 111, 110, 101, 100, 011, 010, 001, and 000 to next states 0, 1, 1, 0, 1, 1, 1, and 0. Read as a binary integer, this output list gives the name 110. Repetition of this uniform rule produces persistent moving patterns whose collisions change their subsequent motion.\n\nMatthew Cook proved that carefully prepared Rule 110 configurations can carry out universal computation. Universality means that the system can simulate a general-purpose computational model when its program and input are appropriately encoded and sufficient space and time are available. In the construction, localized patterns moving through repeating backgrounds carry information, and their collisions implement operations. The effective information carriers extend across many cells, although each update reads only three.\n\nThe encoding is essential to the result. The proof does not imply that a random row will organize itself into a useful calculation, or that the construction is efficient or robust to noise. Its significance is the explicit correspondence between local updates and a higher-level computation. Following that correspondence allows us to verify what the pattern computes; visual complexity alone would not establish it.",
+      "sources": [
+        {
+          "title": "Cook (2004), Universality in Elementary Cellular Automata",
+          "url": "https://www.complex-systems.com/abstracts/v15_i01_a01/",
+          "note": "Proof of computational universality using prepared Rule 110 configurations."
+        },
+        {
+          "title": "Cook (2009), A Concrete View of Rule 110 Computation",
+          "url": "https://arxiv.org/abs/0906.3248",
+          "note": "Explicit account of the encoding, moving patterns, and repeating backgrounds used to implement computation."
+        }
+      ]
+    },
+    {
+      "id": "algorithmic-self-organization",
+      "title": "Self-stabilization in distributed algorithms",
+      "status": "Model result",
+      "mechanisms": [
+        "feedback",
+        "constraints",
+        "networks"
+      ],
+      "body": "A token is a permission to use a shared resource. If machines pass one token around a ring, only its holder needs to act at a time. A temporary fault may corrupt their states and create several apparent tokens. A self-stabilizing algorithm recovers a legitimate global state from every allowed initial state once faults cease, and keeps subsequent evolution within the legitimate set.\n\nDijkstra's ring construction makes this recovery possible using local rules. Take $n\\geq2$ machines, each with $K\\geq n$ possible states labeled by integers from $0$ to $K-1$. Ordinary machines copy their left neighbor when the two values differ. One distinguished machine instead increments its value modulo $K$ when it matches its left neighbor. A machine has a privilege when its update condition is satisfied; a legitimate state has exactly one privilege.\n\nThe execution model allows one enabled machine at a time to read the relevant states and complete its update. Under this sequential execution rule, the condition $K\\geq n$ guarantees eventual recovery from arbitrary initial values. The distinguished rule breaks the symmetry needed by this construction.\n\nWe can also see how a recovered state persists. If all values agree, only the distinguished machine can update. Its increment gives the next machine a mismatch; copying passes that mismatch around the ring until all values agree again. One privilege circulates through successive local updates.\n\nRecovery and preservation are separate requirements. Correct initialization would establish only preservation, while permanent failures or simultaneous updates require a different analysis. The collective guarantee comes from the complete set of local rules and permitted executions, even though no machine inspects the whole ring.",
+      "sources": [
+        {
+          "title": "Dijkstra (1974), Self-stabilizing systems in spite of distributed control",
+          "url": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD426.html",
+          "note": "Definition and ring constructions for self-stabilization with one enabled move executed at a time."
+        }
+      ]
+    },
+    {
+      "id": "learned-representations",
+      "title": "Learned representations",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "learning",
+        "information",
+        "adaptation"
+      ],
+      "body": "A representation transforms an input into variables useful for a task. Neural networks can learn such variables during training instead of requiring every intermediate feature to be chosen in advance. An artificial neuron applies a nonlinear function to a weighted combination of inputs; layers compose many such transformations.\n\nWrite the network as $f_\\theta(x)$, where $x$ is the input and $\\theta$ collects adjustable weights and other parameters. A loss $L$ measures the discrepancy between desired and actual outputs. Gradient descent updates the parameters by\n\n$$\\theta\\leftarrow\\theta-\\eta\\nabla_\\theta L,$$\n\nwith step size $\\eta$. Backpropagation uses the chain rule to compute these derivatives through the layers. Adjusting the layers jointly can produce intermediate variables that make the final task easier.\n\nFor a simple example, take two binary inputs and classify whether they differ. This exclusive-or task cannot be solved by a single linear threshold: the two positive cases lie on opposite corners of a square. Two intermediate units can instead detect the cases $(1,0)$ and $(0,1)$, after which an output unit combines them. A suitable nonlinear network can learn a representation that solves the task, although its coordinates need not match this hand-designed construction.\n\nRumelhart, Hinton, and Williams demonstrated the learning of internal representations through error-driven training. Interpreting a particular trained network requires an additional step: changing inputs or internal activations and testing the predicted effect on output. A unit correlated with a concept may not be used causally, and successful predictions can rely on features that fail under changed conditions. The learned capability arises from the composition of units, weights, training data, and objective.",
+      "sources": [
+        {
+          "title": "Rumelhart, Hinton, and Williams (1986), Learning representations by back-propagating errors",
+          "url": "https://doi.org/10.1038/323533a0",
+          "note": "Demonstration that backpropagation can train hidden units to develop task-relevant internal representations."
+        }
+      ]
+    },
+    {
+      "id": "learning-transitions",
+      "title": "Delayed generalization during training",
+      "status": "Model result",
+      "mechanisms": [
+        "learning",
+        "feedback",
+        "information"
+      ],
+      "body": "A network can fit its training examples well before it succeeds on withheld examples. Generalization is performance on such new inputs under a specified test distribution. Memorizing the training examples need not produce a rule that works elsewhere.\n\nPower and colleagues observed a long delay followed by a sharp improvement in test accuracy on small algorithmic datasets, a behavior they called grokking. Modular addition provides a controlled example: the inputs are integers and the target is their sum modulo a fixed integer. Because all input pairs are known, we can choose which pairs appear during training and test on the remainder. Dataset size, initialization, architecture, and penalties on large weights affect the learning trajectory.\n\nIn a study of small networks trained on modular addition, Nanda and colleagues identified a learned computation using Fourier representations and trigonometric identities. Integers were represented through periodic functions, allowing addition to be implemented through operations on phases. Removing selected internal components tested their contribution to the answer. Components supporting the general rule strengthened gradually, followed by a reduction in contributions that fit particular training examples.\n\nThe sharp test-accuracy rise therefore need not mark the first appearance of useful structure. Fitting examples, developing a general computation, and producing the highest-scoring correct answer can occur at different stages. Continuous loss, discrete accuracy, and measurements of the internal computation reveal these stages differently. Comparing them provides a mechanism for the observed learning curve without assuming that its visual similarity to a phase transition establishes the same physics.",
+      "sources": [
+        {
+          "title": "Power et al. (2022), Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets",
+          "url": "https://arxiv.org/abs/2201.02177",
+          "note": "Experiments documenting delayed generalization on small algorithmically generated datasets."
+        },
+        {
+          "title": "Nanda et al. (2023), Progress measures for grokking via mechanistic interpretability",
+          "url": "https://arxiv.org/abs/2301.05217",
+          "note": "Modular-addition case study identifying Fourier-based computation, gradual internal development, and the effects of removing selected components."
+        }
+      ]
+    },
+    {
+      "id": "apparent-emergent-abilities",
+      "title": "Capability curves and evaluation thresholds",
+      "status": "Open interpretation",
+      "mechanisms": [
+        "learning",
+        "information",
+        "coarse-graining"
+      ],
+      "body": "A language model assigns probabilities to sequences of tokens, the pieces into which text is divided. Its performance on a task depends on the prompt, the procedure for producing an answer, and how that answer is scored. A graph of success against model size therefore combines properties of the model with properties of the measurement.\n\nWei and colleagues used “emergent abilities” for tasks whose measured performance was negligible in smaller models and substantial in larger ones. Schaeffer, Miranda, and Koyejo showed that several reported patterns admit another explanation: nonlinear or discontinuous scoring can turn smoother improvements into an apparently abrupt rise. This dispute concerns the shape and predictability of improvement, rather than whether the larger model succeeds at the task.\n\nA simple calculation illustrates the effect. Suppose an answer has $L$ steps, each independently correct with probability $q$, and earns credit only if every step is correct. Whole-answer success is $q^L$. Smooth increases in $q$ can then produce a steep rise in the score; a small test sample may register no successes while the probability remains low. The independence assumption is illustrative, but the distinction between partial progress and all-or-nothing scoring is general.\n\nTo examine a particular capability, we can rescore the same outputs using continuous measures of partial progress, sample more densely across scale or training, and estimate uncertainty. Changes in training data and evaluation procedure also need to be separated from changes in size. A sharp internal change remains possible, but identifying it requires evidence about the computation in addition to a threshold in its measured success.",
+      "sources": [
+        {
+          "title": "Wei et al. (2022), Emergent Abilities of Large Language Models",
+          "url": "https://arxiv.org/abs/2206.07682",
+          "note": "Definition and reported examples of abilities whose measured performance rises sharply with model scale."
+        },
+        {
+          "title": "Schaeffer, Miranda, and Koyejo (2023), Are Emergent Abilities of Large Language Models a Mirage?",
+          "url": "https://papers.neurips.cc/paper_files/paper/2023/hash/adc98a266f45005c403b8311ca7e8bd7-Abstract-Conference.html",
+          "note": "Mathematical and empirical analysis showing how evaluation metrics can create apparent abruptness in capability curves."
+        }
+      ]
+    }
+  ]
+}

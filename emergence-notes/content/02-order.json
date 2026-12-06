@@ -1,0 +1,228 @@
+{
+  "number": 2,
+  "slug": "order",
+  "title": "Collective order and its limits",
+  "intro": "Interactions can select an arrangement that persists over distances far larger than the particle spacing. Crystals organize positions, ferromagnets align magnetic moments, and antiferromagnets alternate them. An order parameter is an observable chosen to distinguish these arrangements: the average that detects one kind of order can miss another completely.\n\nThis chapter develops that choice of observable and the physics it reveals. Liquid crystals retain directional order while flowing; phase separation organizes composition. Near a continuous transition, growing correlations lead to critical scaling, whose common features can be explained by the renormalization group. The last examples extend the picture: broken continuous symmetries produce soft modes, vortex binding distinguishes the two sides of a BKT transition, and glasses develop rigidity when structural relaxation becomes too slow to observe. These forms of organization have different thermodynamic and dynamical origins.",
+  "entries": [
+    {
+      "id": "crystallization",
+      "title": "Crystallization: free energy and nucleation",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "symmetry",
+        "constraints"
+      ],
+      "body": "Cooling a liquid can produce a repeating density pattern with a definite orientation. The atomic positions are selected collectively: translating a free crystal as a whole leaves its energy unchanged, while displacing one atom relative to its neighbors generally costs energy.\n\nFor $N$ particles at positions $\\mathbf r_j$, the static structure factor at scattering wavevector $\\mathbf q$ detects positional correlations:\n\n$$S(\\mathbf q)=\\frac1N\\left\\langle\\left|\\sum_{j=1}^{N}e^{i\\mathbf q\\cdot\\mathbf r_j}\\right|^2\\right\\rangle.$$\n\nAt reciprocal-lattice vectors, which match the crystal periodicity, amplitudes from many particles add coherently. The resulting Bragg peaks distinguish long-range periodic order from the short-range correlations of an ordinary liquid.\n\nAt fixed temperature and pressure, equilibrium favors the phase with lower Gibbs free energy $G=E+ pV-TS$. Interaction energy and entropy both matter. Alder and Wainwright's hard-sphere simulations provided a particularly clear example: particles that only exclude overlap can crystallize without any attraction. At high density, an ordered arrangement can allow enough additional particle motion to outweigh the entropy lost by selecting lattice positions. A regular-looking snapshot can therefore belong to the phase with greater total entropy at fixed volume and energy.\n\nThermodynamic preference does not guarantee immediate crystallization. In a simple nucleation approximation, a spherical crystal region in a metastable liquid has\n\n$$\\Delta G(R)=4\\pi R^2\\gamma-\\frac{4\\pi}{3}R^3\\Delta g,$$\n\nwhere $\\gamma>0$ is interfacial tension and $\\Delta g>0$ the bulk free-energy advantage per volume. The barrier peaks at $R=2\\gamma/\\Delta g$: smaller nuclei tend to shrink, while larger ones can grow. Impurities, interfacial anisotropy, and cooling rate alter this route. They help determine whether the sample crystallizes and which defects remain, even when its equilibrium phase is already known.",
+      "sources": [
+        {
+          "title": "Alder and Wainwright (1957), Phase Transition for a Hard Sphere System",
+          "url": "https://gibbs.ccny.cuny.edu/teaching/s2021/labs/HardDiskSimulation/Alders%26Wainwright1957.pdf",
+          "note": "Hard-sphere crystallization without attractive interactions."
+        },
+        {
+          "title": "Feynman, Leighton and Sands, The Feynman Lectures on Physics, II Ch. 30",
+          "url": "https://www.feynmanlectures.caltech.edu/II_30.html",
+          "note": "Crystal periodicity, reciprocal lattices, and defects."
+        }
+      ]
+    },
+    {
+      "id": "ferromagnetism",
+      "title": "Ferromagnetism and spontaneous symmetry breaking",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "symmetry",
+        "collective-modes"
+      ],
+      "body": "A ferromagnetic domain retains a collective orientation without a continuing applied field. The Ising model isolates one mechanism by assigning a spin $s_i=\\pm1$ to each of $N$ lattice sites, representing a moment constrained to one axis:\n\n$$H=-J\\sum_{\\langle ij\\rangle}s_is_j-h\\sum_i s_i,\\qquad m=\\frac1N\\sum_i\\langle s_i\\rangle.$$\n\nThe first sum runs over neighbors, $J>0$ favors parallel spins, and $h$ is field energy per spin. At $h=0$, reversing all spins leaves $H$ unchanged. An ordered state with a selected sign of magnetization $m$ breaks this symmetry: its orientation is not shared by every state with the same energy.\n\nFlipping a region inside an ordered state creates a domain wall of unfavorable neighbor pairs. Ordering depends on the competition between the wall's energy and the number of ways walls can occur. Replacing each neighbor by its mean gives $m=\\tanh[(zJm+h)/(k_BT)]$, where $z$ is the coordination number. This mean-field approximation predicts a transition but misses spatial fluctuations. The nearest-neighbor chain has no ordered phase at nonzero temperature, whereas Onsager's exact square-lattice solution establishes a finite-temperature transition. Dimensionality changes the balance between excitation cost and entropy.\n\nFor a finite zero-field system, an equilibrium average over both orientations gives $m=0$. Spontaneous magnetization is defined by taking the thermodynamic limit before removing an infinitesimal selecting field. Long-range spin correlations also reveal the order.\n\nReal ferromagnets add exchange anisotropy and long-range magnetic fields. Forming oppositely magnetized domains can reduce the external field energy, leaving little net sample moment. Distinguishing such a sample from a disordered magnet therefore requires spatial correlations or domain-sensitive measurements, not only the total magnetization.",
+      "sources": [
+        {
+          "title": "Onsager (1944), Crystal Statistics. I. A Two-Dimensional Model with an Order-Disorder Transition",
+          "url": "https://doi.org/10.1103/PhysRev.65.117",
+          "note": "Exact zero-field square-lattice Ising transition."
+        },
+        {
+          "title": "Tong, Statistical Field Theory, §1.1–§1.3",
+          "url": "https://www.damtp.cam.ac.uk/user/tong/sft/sfthtml/S1.html",
+          "note": "Order parameters, mean-field theory, and dimensionality."
+        }
+      ]
+    },
+    {
+      "id": "antiferromagnetism",
+      "title": "Antiferromagnetism and staggered order",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "symmetry",
+        "constraints"
+      ],
+      "body": "Regularly alternating magnetic moments can have zero net magnetization. On a bipartite lattice, divided into sublattices $A$ and $B$ with every nearest-neighbor bond joining unlike sublattices, the alternating pattern is detected by comparing their moments.\n\nFor spin operators $\\mathbf S_i$, the antiferromagnetic Heisenberg model is $H=J\\sum_{\\langle ij\\rangle}\\mathbf S_i\\cdot\\mathbf S_j$, with $J>0$. For $N$ sites divided equally between the sublattices, define\n\n$$\\mathbf M=\\frac1N\\sum_i\\langle\\mathbf S_i\\rangle,\\qquad \\mathbf L=\\frac1N\\sum_i\\eta_i\\langle\\mathbf S_i\\rangle,$$\n\nwhere $\\eta_i=+1$ on $A$ and $-1$ on $B$. The uniform magnetization $\\mathbf M$ may vanish while the staggered magnetization $\\mathbf L$ remains nonzero. This is Néel order. Magnetic diffraction detects it at wavevectors matching the alternation, even when a magnetometer records almost no total moment.\n\nOne microscopic origin of the exchange is the half-filled, one-orbital Hubbard model. Electrons hop with amplitude $t$ and pay energy $U$ for double occupancy. For $U\\gg t$, real charge transfer is costly, but virtual hopping through doubly occupied intermediate states lowers the energy of antiparallel configurations. Second-order perturbation theory gives $J\\simeq4t^2/U$. Charge motion can therefore be suppressed while spins still interact on a much smaller energy scale. Magnons are quantized collective oscillations of the ordered spins.\n\nThe lattice and symmetry determine whether Néel order survives. A triangle cannot make all three neighboring classical moments antiparallel; this incompatibility is frustration. Strong quantum fluctuations can also prevent order. At nonzero temperature, an isotropic two-dimensional model with short-range exchange has no conventional magnetic long-range order; anisotropy or interlayer coupling can allow real layered materials to order. The relevant observable must follow the spatial organization favored by these interactions.",
+      "sources": [
+        {
+          "title": "Néel (1970), Nobel Lecture",
+          "url": "https://www.nobelprize.org/uploads/2018/06/neel-lecture.pdf",
+          "note": "Opposite sublattice magnetizations and antiferromagnetic ordering."
+        },
+        {
+          "title": "Hubbard (1963), Electron correlations in narrow energy bands",
+          "url": "https://doi.org/10.1098/rspa.1963.0204",
+          "note": "The on-site interaction model whose half-filled strong-coupling limit generates exchange."
+        }
+      ]
+    },
+    {
+      "id": "liquid-crystals",
+      "title": "Nematic liquid crystals: alignment without a lattice",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "symmetry",
+        "constraints"
+      ],
+      "body": "A nematic liquid crystal flows while retaining a preferred molecular axis. Its molecules continually change neighbors, but their orientations remain correlated. This distinguishes orientational order from the repeating positional order of a crystal.\n\nFor rods whose two ends are equivalent, $\\mathbf n$ and $-\\mathbf n$ describe the same axis. A vector average can therefore vanish in an aligned sample. In three dimensions, the appropriate order parameter is the tensor\n\n$$Q_{ij}=\\left\\langle u_i u_j-\\frac{\\delta_{ij}}3\\right\\rangle,$$\n\nwhere $\\mathbf u$ is a molecular unit axis. An isotropic distribution has $Q=0$. For a uniaxial nematic, $Q_{ij}=S(n_i n_j-\\delta_{ij}/3)$, where $\\mathbf n$ is the director, an unoriented axis, and $S$ measures alignment. This form respects the head–tail symmetry.\n\nAlignment need not be caused by attractive forces. In Onsager's model of long rigid hard rods, nearly perpendicular rods exclude more volume from one another than nearly parallel rods. At sufficient concentration, losing orientational entropy can release enough positional freedom to lower the total free energy. The model makes an entropic origin of directional order explicit, much as hard spheres demonstrate an entropic route to crystallization.\n\nSpatial variations of the director cost elastic free energy. Splay makes neighboring axes diverge, twist rotates the director between neighboring planes, and bend curves its direction along itself. Boundaries and electric fields can select the director and thereby control the optical response. Defects occur where the surrounding orientation pattern cannot be continued smoothly through a core without reducing the order. The tensor and these deformation costs provide a continuum description of an orientationally ordered fluid; polar or layered liquid-crystal phases require additional variables.",
+      "sources": [
+        {
+          "title": "Onsager (1949), The Effects of Shape on the Interaction of Colloidal Particles",
+          "url": "https://doi.org/10.1111/j.1749-6632.1949.tb27296.x",
+          "note": "Excluded-volume ordering in the slender, rigid hard-rod limit."
+        },
+        {
+          "title": "MIT, Electromagnetic Energy: Liquid Crystal Display Technology, Lecture 26",
+          "url": "https://ocw.mit.edu/courses/6-007-electromagnetic-energy-from-motors-to-lasers-spring-2011/c461adab92e83d350d3f7459e593d276_MIT6_007S11_lec26.pdf",
+          "note": "Directional optical response and electric-field control of liquid-crystal orientation."
+        },
+        {
+          "title": "University of Michigan, Lecture 7: Excluded Volume",
+          "url": "https://compass.engin.umich.edu/wp-content/uploads/2025/03/Lecture-7.pdf",
+          "note": "Excluded volume and the self-consistent orientational distribution of hard rods."
+        }
+      ]
+    },
+    {
+      "id": "phase-separation",
+      "title": "Phase separation and spinodal instability",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "instability",
+        "conservation"
+      ],
+      "body": "A binary mixture can prefer two different compositions to one uniform composition. Whether separation starts from small fluctuations or requires a finite nucleus depends on the local stability of the initial mixture.\n\nLet $c(\\mathbf r)$ be the local fraction of one component. A minimal free energy is\n\n$$F[c]=\\int\\left[f(c)+\\frac\\kappa2|\\nabla c|^2\\right]dV,$$\n\nwhere $f$ is bulk free-energy density and $\\kappa>0$ penalizes composition gradients. Cahn and Hilliard's gradient construction represents an interface as a smooth composition profile with a free-energy cost. The variational derivative $\\mu=\\delta F/\\delta c=f'(c)-\\kappa\\nabla^2c$ has units of energy per volume for this dimensionless choice of $c$; it is proportional to the chemical-potential difference per particle.\n\nWith constant mobility $M>0$ and flux $\\mathbf j=-M\\nabla\\mu$, composition conservation gives the Cahn–Hilliard equation $\\partial_tc=M\\nabla^2\\mu$. A Fourier perturbation about uniform $c_0$ has growth rate\n\n$$\\lambda(k)=-Mk^2[f''(c_0)+\\kappa k^2].$$\n\nWhen $f''(c_0)<0$, a small enrichment lowers local free energy and attracts further material. Long-wavelength fluctuations grow, while the gradient penalty stabilizes short wavelengths. This is spinodal decomposition. For closed boundaries with no flux and the corresponding natural boundary condition on $c$, or for periodic boundaries, the dynamics conserves mean composition and satisfies $dF/dt=-M\\int|\\nabla\\mu|^2dV\\leq0$.\n\nThe initial wavelength need not be the final domain size: domains usually coarsen as interfacial area decreases. Outside the spinodal region, $f''(c_0)>0$ can stabilize small perturbations even though a two-phase state has lower free energy. Separation then requires nucleation across a barrier. Flow, elastic stress, reactions, or long-range interactions can modify either process and can arrest coarsening.",
+      "sources": [
+        {
+          "title": "Cahn and Hilliard (1958), Free Energy of a Nonuniform System. I. Interfacial Free Energy",
+          "url": "https://doi.org/10.1063/1.1744102",
+          "note": "Gradient free energy of nonuniform mixtures and interfacial cost; the dynamics and stability calculation are developed here."
+        }
+      ]
+    },
+    {
+      "id": "criticality",
+      "title": "Criticality and growing correlations",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "collective-modes",
+        "instability"
+      ],
+      "body": "Near a liquid–gas critical point, density fluctuations can scatter visible light and make the fluid cloudy. Their growth reflects the weakening of the restoring force against long-wavelength density changes. At a conventional continuous transition, the correlation length diverges in the ideal infinite equilibrium system.\n\nFor a scalar order parameter $\\phi$, the connected correlation function at separation $r$ is $G(r)=\\langle\\phi(\\mathbf r)\\phi(0)\\rangle-\\langle\\phi\\rangle^2$. Subtracting the mean isolates fluctuations. Away from criticality, $G$ typically decays exponentially beyond a correlation length $\\xi$. Near a short-range critical point,\n\n$$\\xi\\sim|t|^{-\\nu},\\qquad G(r)\\sim r^{-(d-2+\\eta)}\\quad(a\\ll r\\ll\\xi).$$\n\nHere $t=(T-T_c)/T_c$, $d$ is dimension, $a$ a microscopic length, and $\\nu,\\eta$ critical exponents. A widening interval between $a$ and $\\xi$ admits approximately scale-free correlations.\n\nA Gaussian free energy illustrates the softening:\n\n$$F=\\frac12\\int[r_0\\phi^2+\\kappa|\\nabla\\phi|^2]dV.$$\n\nFor $r_0,\\kappa>0$, a Fourier mode has variance proportional to $k_BT/(r_0+\\kappa k^2)$. As $r_0$ decreases, long waves become inexpensive and $\\xi=\\sqrt{\\kappa/r_0}$ grows. Interactions between fluctuations, omitted here, change the critical exponents in many physical systems.\n\nResponse grows with the correlated region: a small conjugate field can change many degrees of freedom together. Relaxation also commonly slows as those regions reorganize. Finite size and finite observation time cut off this growth and round thermodynamic singularities. Establishing a critical description therefore requires consistent scaling of correlations and response as a control parameter approaches the transition; a fitted power law in one observable supplies only part of that evidence.",
+      "sources": [
+        {
+          "title": "Tong, Statistical Field Theory, §2.2: Correlation Functions",
+          "url": "https://www.damtp.cam.ac.uk/user/tong/sft/sfthtml/S2.html",
+          "note": "Gaussian correlations, correlation length, and critical opalescence."
+        },
+        {
+          "title": "Tong, Statistical Field Theory, §3.2.1",
+          "url": "https://www.damtp.cam.ac.uk/user/tong/sft/sfthtml/S3.html",
+          "note": "Scaling relations and interacting critical exponents."
+        }
+      ]
+    },
+    {
+      "id": "universality",
+      "title": "Universality and the renormalization group",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "coarse-graining",
+        "symmetry"
+      ],
+      "body": "A fluid near its liquid–gas endpoint and a uniaxial magnet can share critical exponents despite different constituents and forces. Universality concerns specified long-distance observables after material-dependent units and amplitudes have been accounted for.\n\nThe renormalization group averages over short-distance fluctuations and rescales lengths. Effective coupling constants change under this operation. A fixed point is an effective description reproduced by the transformation. Wilson's explanation of universality is that different microscopic models can approach the same fixed point and therefore acquire the same critical scaling.\n\nNear a fixed point, a small coupling perturbation $g$ transforms to leading order as\n\n$$g'\\simeq b^y g,$$\n\nwith length rescaling factor $b>1$. A relevant perturbation has $y>0$ and grows; an irrelevant one has $y<0$ and diminishes. For $y=0$, the perturbation is marginal, and nonlinear terms in its evolution must be examined. Temperature distance from criticality is usually relevant, explaining why the transition must be approached by tuning. Many details of short-range interactions are irrelevant, explaining why their differences do not change leading exponents.\n\nSpatial dimension, order-parameter symmetry, interaction range, disorder, and additional soft fields help determine the accessible fixed points. A scalar liquid–gas endpoint can have static Ising critical behavior after the appropriate thermodynamic variables are identified. Its dynamics need not match a magnet's: a conserved density relaxes differently from a nonconserved magnetization.\n\nExperiments also have a finite range of lengths and temperatures. A weak perturbation that is relevant may grow appreciably only at very large scales, producing crossover between apparent scaling regimes. Predicting universality therefore requires both identifying a fixed point and checking which physically allowed perturbations destabilize it.",
+      "sources": [
+        {
+          "title": "Wilson (1982), The Renormalization Group and Critical Phenomena, Nobel Lecture",
+          "url": "https://www.nobelprize.org/uploads/2018/06/wilson-lecture-2.pdf",
+          "note": "Renormalization-group explanation of universality and critical scaling."
+        },
+        {
+          "title": "Tong, Statistical Field Theory, §3",
+          "url": "https://www.damtp.cam.ac.uk/user/tong/sft/sfthtml/S3.html",
+          "note": "Fixed points and relevant, irrelevant, and marginal perturbations."
+        }
+      ]
+    },
+    {
+      "id": "goldstone-modes",
+      "title": "Goldstone modes and the cost of a slow twist",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "symmetry",
+        "collective-modes"
+      ],
+      "body": "An ordered phase may select an orientation even though its Hamiltonian favors none. Uniformly rotating that state then costs no energy. Neighboring regions rotated by different amounts do cost energy, but their mismatch becomes arbitrarily small when the variation is spread over a long wavelength. Goldstone modes are the resulting gapless collective excitations of a broken continuous global symmetry.\n\nFor an angular coordinate $\\theta(\\mathbf r)$, invariance under uniform shifts excludes a local restoring term proportional to $\\theta^2$. With stiffness $K$, the leading static cost is instead\n\n$$F[\\theta]=\\frac K2\\int|\\nabla\\theta|^2dV.$$\n\nA sinusoidal distortion has energy density proportional to $Kk^2$ times its squared amplitude, where $k$ is wave number. Introducing an inertial coefficient $\\chi$, the Lagrangian density $\\mathcal L=\\chi(\\partial_t\\theta)^2/2-K|\\nabla\\theta|^2/2$ gives frequency $\\omega=\\sqrt{K/\\chi}|k|$. Its quantum excitation energy vanishes as $k\\to0$.\n\nSymmetry constrains the soft coordinate, but the dynamics determines the dispersion. An isotropic ferromagnet has a quadratic long-wavelength magnon dispersion rather than this linear one. In nonrelativistic systems, two broken generators can act as conjugate variables of a single mode; Watanabe and Murayama's counting result makes this distinction precise. Broken crystal rotations likewise need not add independent modes beyond those already described by displacement fields.\n\nA weak anisotropy or selecting field adds a cost for uniform rotation and can open a gap. Long-range forces and dynamical gauge fields modify the elementary argument as well. The existence of the ordered state must also be checked: thermal fluctuations can destroy continuous-symmetry order in low dimensions. Within these conditions, the long-wavelength spectrum follows from the symmetries and dynamics of the collective coordinate.",
+      "sources": [
+        {
+          "title": "Watanabe and Murayama (2012), Unified Description of Nambu-Goldstone Bosons without Lorentz Invariance",
+          "url": "https://arxiv.org/abs/1203.0609",
+          "note": "Nonrelativistic Goldstone counting, conjugate pairs of generators, and dispersion relations."
+        },
+        {
+          "title": "Watanabe and Murayama (2013), Redundancies in Nambu-Goldstone Bosons",
+          "url": "https://arxiv.org/abs/1302.4800",
+          "note": "Redundant broken spatial symmetries and the absence of additional rotational phonons."
+        }
+      ]
+    },
+    {
+      "id": "bkt-transition",
+      "title": "Berezinskii–Kosterlitz–Thouless transition: unbinding vortices",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "topology",
+        "collective-modes"
+      ],
+      "body": "Planar spins in an infinite two-dimensional system with short-range isotropic interactions cannot sustain ordinary magnetization at nonzero temperature. Long-wavelength angular fluctuations destroy it. A sharp transition can nevertheless distinguish bound vortex pairs from free vortices.\n\nA vortex has integer winding $q$: the spin angle changes by $2\\pi q$ around a loop enclosing its core. Smooth deformations preserve that integer until a core crosses the loop or the angular field becomes undefined. With phase stiffness $\\rho_s$, the long-distance free energy is $F=(\\rho_s/2)\\int|\\nabla\\theta|^2d^2r$. A unit vortex has $|\\nabla\\theta|=1/r$ outside core radius $a$, hence\n\n$$E_v\\simeq\\pi\\rho_s\\ln(L/a)+E_{\\rm core}.$$\n\nThe system size is $L$ and $E_{\\rm core}$ is the core energy. Approximately $(L/a)^2$ possible vortex positions provide entropy $2k_B\\ln(L/a)$. Energy and positional entropy therefore compete at the same logarithmic order.\n\nBelow the Berezinskii–Kosterlitz–Thouless transition, opposite vortices remain paired. Spin correlations decay algebraically because smooth fluctuations persist; this is quasi-long-range order. Above the transition, unbound vortices produce exponential decay. The single-vortex estimate identifies the competition, while the effect of vortex pairs must be included in the effective long-distance stiffness. Just below the transition it obeys\n\n$$\\rho_s(T_c^-)=\\frac{2k_BT_c}{\\pi},$$\n\nthe universal jump predicted by Nelson and Kosterlitz in this stiffness normalization.\n\nThe same reasoning applies to appropriate two-dimensional neutral superfluids. Finite size cuts off the logarithms, while interlayer coupling, anisotropy, or electromagnetic screening can change the transition. Measurements of vortex separation, correlations, and stiffness test different parts of the mechanism. The topology here is the winding of a classical field, distinct from intrinsic topological order in a quantum many-body state.",
+      "sources": [
+        {
+          "title": "Kosterlitz and Thouless (1973), Ordering, metastability and phase transitions in two-dimensional systems",
+          "url": "https://doi.org/10.1088/0022-3719/6/7/010",
+          "note": "Vortex binding and the two-dimensional transition mechanism."
+        },
+        {
+          "title": "Nelson and Kosterlitz (1977), Universal Jump in the Superfluid Density of Two-Dimensional Superfluids",
+          "url": "https://doi.org/10.1103/PhysRevLett.39.1201",
+          "note": "Universal jump of the renormalized superfluid stiffness."
+        }
+      ]
+    },
+    {
+      "id": "glasses",
+      "title": "Glasses and the slowing of structural relaxation",
+      "status": "Established phenomenon",
+      "mechanisms": [
+        "constraints",
+        "disorder"
+      ],
+      "body": "A glass resists shear without the repeating atomic pattern of a crystal. Cooling a liquid while avoiding crystallization can make its structural relaxation time $\\tau_\\alpha$ exceed the experiment's duration. Rearrangements that would relax a liquid's stress then occur too slowly for the sample to flow appreciably.\n\nThe operational glass transition occurs when $\\tau_\\alpha(T)$ becomes comparable with a preparation or observation time. Its measured temperature therefore depends on cooling rate. Once out of equilibrium, the material can age: its properties continue changing with elapsed time after preparation. Neither finite-time arrest nor aging alone identifies an equilibrium thermodynamic singularity.\n\nRelaxation is spatially heterogeneous. A particle can be confined by its neighbors, and escape may require several neighbors to move. To quantify this, let $w_i(t)=1$ if particle $i$ moves less than a specified microscopic distance during time $t$, and zero otherwise. For $N$ particles, define $Q(t)=N^{-1}\\sum_iw_i(t)$ and\n\n$$\\chi_4(t)=N\\big[\\langle Q(t)^2\\rangle-\\langle Q(t)\\rangle^2\\big].$$\n\nExpanding the variance expresses $\\chi_4$ as a sum of correlations between local mobilities. Independently rearranging particles contribute only local fluctuations; groups moving together add correlated contributions. Its normalization and interpretation depend on the ensemble and displacement threshold, so it is not automatically a unique correlation volume.\n\nCompeting theories explain growing barriers through structural organization, cooperative rearrangements, or dynamical facilitation, in which a mobile region enables nearby motion. Kinetically constrained models show explicitly how restricted moves can generate slow heterogeneous dynamics despite simple equilibrium statistics. Distinguishing these explanations requires more than fitting the average relaxation time: spatial mobility correlations and responses to changed preparation provide additional tests. An ideal equilibrium glass transition remains a separate theoretical question from the established observation of kinetic arrest.",
+      "sources": [
+        {
+          "title": "Berthier et al. (2005), Direct experimental evidence of a growing length scale accompanying the glass transition",
+          "url": "https://arxiv.org/abs/cond-mat/0512379",
+          "note": "Experimental dynamical susceptibilities and evidence for a growing scale of correlated relaxation."
+        },
+        {
+          "title": "Garrahan and Chandler (2002), Geometrical explanation and scaling of dynamical heterogeneities in glass forming systems",
+          "url": "https://arxiv.org/abs/cond-mat/0202392",
+          "note": "Heterogeneous relaxation in kinetically constrained facilitation models."
+        }
+      ]
+    }
+  ]
+}
